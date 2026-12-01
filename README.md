@@ -13,8 +13,8 @@ Installed a version from `sproutprincepsgit/smarter` before? It moves here by it
 
 ## Privacy
 
-Runs only in your own browser on `smart.med.swu.ac.th`. No patient data, no passwords, no analytics.
+Runs only in your own browser on `smart.med.swu.ac.th` and talks only to SMART and SMARTER. No passwords, no analytics, nothing sent to the author. See the [Privacy Notice](PRIVACY.md).
 
 ## Licence
 
-Proprietary. © 2026 sproutprincepsgit. All rights reserved. See [LICENSE](LICENSE). This repository holds only the published files; the source code is not public.
+Proprietary. © 2026 sproutprincepsgit. All rights reserved. See the [End-User Licence](LICENSE) and the [Terms of Use](TERMS.md). This repository holds only the published files; the source code is not public.

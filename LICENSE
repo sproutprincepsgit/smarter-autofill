@@ -1,31 +1,152 @@
+SMARTER END-USER LICENCE
+Version 1 · effective 2 December 2026
+
 SMARTER (Student-Made Assistant for Rounds, Tracking & Entry) and SMART Logbook Autofill
-Copyright (c) 2026 sproutprincepsgit (the SMARTER author). All rights reserved.
+Copyright (c) 2026 sproutprincepsgit (the "Owner"). All rights reserved.
 
-This software, including its source code, screens, text, data lists and
-documentation (the "Software"), is proprietary. No licence or other right is
-granted except as set out below. Viewing or forking the public repository on
-GitHub does not grant any licence beyond what is stated here.
+This licence works together with the SMARTER Terms of Use (TERMS.md) and the
+SMARTER Privacy Notice (PRIVACY.md), published at
+https://github.com/sproutprincepsgit/smarter-autofill. If they conflict on who
+may use the Software and how, this licence wins.
 
-Permitted
-- Students of the Faculty of Medicine, Srinakharinwirot University may install 
-  and use the official SMARTER web app and SMART Logbook Autofill for their 
-  own logbook recording, free of charge.
 
-Not permitted without the owner's prior written permission
-- Copying (other than installing the official release for permitted use),
-  modifying, translating, or creating derivative works of the Software.
-- Redistributing, publishing, selling, sublicensing or hosting the Software or
-  any part of it, including a re-created or look-alike version.
-- Removing or changing this notice.
+1. WHAT THIS COVERS
 
-The Software is provided "as is", without warranty of any kind. The owner is
-not liable for any loss or damage arising from its use. Users are responsible
-for checking every entry before it is saved to SMART, and for following the
-faculty's rules on patient information.
+"Software" means the SMARTER web app, the SMART Logbook Autofill userscript and
+browser add-on, their code (readable or scrambled), screens, text, curated lists
+(including abbreviation, ward, course and procedure lists), guides and
+documentation, and every update to them.
 
-Third-party components (including the WHO ICD-10 2019 classification table in
-icd10.json, © World Health Organization) keep their own licences and are not
-covered by the owner's copyright.
+"Core features" are the parts of the Software the Owner offers without charge.
+"Add-ons" are optional modules or extra features the Owner may offer, for free
+or for a fee, under the plan terms shown when they are offered.
 
-Contact the owner via GitHub (https://github.com/sproutprincepsgit/smarter-autofill)
-to ask for permission.
+"Approved user" means a person the Owner (or a maintainer the Owner appoints)
+has approved to use SMARTER, for the period shown in SMARTER.
+
+
+2. WHAT YOU MAY DO
+
+The Owner grants each approved user a personal, non-exclusive,
+non-transferable, revocable licence to:
+- use the official SMARTER web app, and install the official release of
+  SMART Logbook Autofill on devices they personally use,
+- only to record their own logbook as a student of the Faculty of Medicine,
+  Srinakharinwirot University (SWU),
+- only for the access period shown in SMARTER, and for any Add-on, only for the
+  period and features of the plan they have.
+
+Nothing else is licensed. Viewing, forking or downloading anything from GitHub
+gives no further right.
+
+
+3. PRICES AND ADD-ONS
+
+Core features are currently free of charge. The Owner may:
+- offer Add-ons, some of them paid;
+- change which features are Core features or Add-ons, and set or change prices
+  for future periods, after notice in SMARTER.
+
+A change never takes away a period you have already paid for. You can always
+copy or export the records you made (your group sheet and My logbook stay in
+your Google Drive) even if your access ends.
+
+
+4. WHAT YOU MAY NOT DO
+
+Unless the Owner first agrees in writing, you may not:
+a) copy the Software, except installing the official release for permitted use;
+b) modify, translate, adapt or make derivative works of it;
+c) redistribute, publish, sell, rent, sublicense or host it, or any part of it,
+   including a re-created or look-alike version;
+d) reverse engineer, decompile, de-obfuscate ("unscramble") or disassemble it,
+   or extract its code, lists or data, except as far as Thai law expressly
+   allows despite this term;
+e) get around, disable or interfere with the approval system, access periods,
+   plan checks, the scrambling, or any other technical measure that controls
+   access to the Software or protects it;
+f) share your account, laptop key or paid Add-on with anyone else, or use the
+   Software on behalf of other people;
+g) use the Software outside SWU, or to build or train a product or service that
+   competes with it;
+h) use automated tools against SMARTER or SMART beyond the way the Software
+   itself works;
+i) remove or change any copyright notice, licence text or version header.
+
+
+5. OWNERSHIP
+
+The Owner owns the Software and all intellectual property in it. You own the
+records you enter. If you send ideas, suggestions, list corrections or other
+feedback, you allow the Owner to use them freely, for any purpose, without
+payment or credit.
+
+
+6. THIRD-PARTY CONTENT AND SERVICES
+
+- The ICD-10 2019 disease classification in the Software is (c) World Health
+  Organization and is used for non-commercial purposes. It is part of the
+  Core features only. No paid Add-on includes it, depends on it, or charges
+  for it.
+- SMARTER runs on Google Apps Script and Google Sheets. Your use of Google is
+  under Google's own terms.
+- SMART (smart.med.swu.ac.th) belongs to the Faculty of Medicine, SWU. Your use
+  of SMART is under the faculty's rules.
+Third-party components keep their own licences and are not covered by the
+Owner's copyright.
+
+
+7. NO AFFILIATION
+
+SMARTER is an independent student project. It is not made, endorsed, supported
+or checked by Srinakharinwirot University, its Faculty of Medicine, or any
+hospital. "SMART" is the name of the faculty's system and is used only to say
+what the Software works with.
+
+
+8. ENDING
+
+This licence ends for you automatically when your access period ends, when the
+Owner removes your access, or when you break this licence or the Terms of Use.
+It also ends if the Owner stops offering the Software. When it ends you must
+stop using the Software and uninstall the autofill. Sections 4 to 12 continue
+after it ends.
+
+
+9. NO WARRANTY
+
+The Software is provided "as is" and "as available", without warranty of any
+kind, as far as Thai law allows. It is a recording aid, not a clinical tool:
+it does not give medical advice, and it does not check that a diagnosis,
+procedure or entry is correct. You are responsible for checking every entry
+before it is saved to SMART, for the accuracy of your logbook, and for
+following the faculty's and hospitals' rules on patient information. SMART or
+Google may change at any time and stop the Software from working.
+
+
+10. LIMIT OF LIABILITY
+
+As far as Thai law allows, the Owner is not liable for any indirect or
+consequential loss, lost data, lost marks or academic consequences, and the
+Owner's total liability for any claim is limited to the amount you paid the
+Owner for the Software in the 12 months before the claim (or 0 baht if you
+paid nothing). This does not limit liability for wilful misconduct or gross
+negligence, or anything else Thai law does not allow to be limited.
+
+
+11. CHANGES TO THIS LICENCE
+
+The Owner may publish a new version of this licence. SMARTER will tell you
+when it changes. If you keep using the Software after the new version takes
+effect, it applies to you. If you do not agree, stop using the Software.
+
+
+12. LAW AND LANGUAGE
+
+This licence is governed by the laws of Thailand, and the Thai courts have
+jurisdiction. If a Thai translation is published, the Thai version prevails
+over this English version.
+
+
+Contact the Owner about this licence or to ask for permission:
+smarter.app.th@gmail.com · https://github.com/sproutprincepsgit/smarter-autofill
