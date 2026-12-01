@@ -1,0 +1,31 @@
+SMARTER (Student-Made Assistant for Rounds, Tracking & Entry) and SMART Logbook Autofill
+Copyright (c) 2026 sproutprincepsgit (the SMARTER author). All rights reserved.
+
+This software, including its source code, screens, text, data lists and
+documentation (the "Software"), is proprietary. No licence or other right is
+granted except as set out below. Viewing or forking the public repository on
+GitHub does not grant any licence beyond what is stated here.
+
+Permitted
+- Students of the Faculty of Medicine, Srinakharinwirot University may install 
+  and use the official SMARTER web app and SMART Logbook Autofill for their 
+  own logbook recording, free of charge.
+
+Not permitted without the owner's prior written permission
+- Copying (other than installing the official release for permitted use),
+  modifying, translating, or creating derivative works of the Software.
+- Redistributing, publishing, selling, sublicensing or hosting the Software or
+  any part of it, including a re-created or look-alike version.
+- Removing or changing this notice.
+
+The Software is provided "as is", without warranty of any kind. The owner is
+not liable for any loss or damage arising from its use. Users are responsible
+for checking every entry before it is saved to SMART, and for following the
+faculty's rules on patient information.
+
+Third-party components (including the WHO ICD-10 2019 classification table in
+icd10.json, © World Health Organization) keep their own licences and are not
+covered by the owner's copyright.
+
+Contact the owner via GitHub (https://github.com/sproutprincepsgit/smarter-autofill)
+to ask for permission.
