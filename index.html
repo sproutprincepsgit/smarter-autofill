@@ -8,16 +8,20 @@
 <!-- Copyright (c) 2026 sproutprincepsgit. All rights reserved. Proprietary software: see LICENSE.
      SMART autofill install page (0.5.2). Published by the release workflow to the release repo's GitHub Pages, next to
      smart-logbook-autofill.user.js, which GitHub Pages serves as a page (not a download) so Safari's Userscripts app,
-     Violentmonkey and Tampermonkey offer to install it. Shows only the steps for the visitor's device. -->
+     Violentmonkey and Tampermonkey offer to install it. Shows only the steps for the visitor's device.
+     7 Dec 2026: Install button at the top (quick box) so it is on the first screen above Safari's toolbar on iPhone. -->
 <style>
 :root{--grad:linear-gradient(135deg,#1E40AF 0%,#2563EB 55%,#0284C7 100%);--ink:#0F172A;--muted:#475569;--line:#E2E8F0;--accent:#1D4ED8;--green:#1E7A4C;--red:#B4233F;--soft:#F4F6F8}
 *{box-sizing:border-box}
 body{margin:0;font:16px/1.55 "IBM Plex Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff}
-header{background:var(--grad);color:#fff;padding:28px 20px 22px}
+header{background:var(--grad);color:#fff;padding:18px 20px 16px}
 header .in,main{max-width:640px;margin:0 auto}
-h1{font-size:24px;margin:0 0 4px;line-height:1.25}
+h1{font-size:22px;margin:0 0 2px;line-height:1.25}
+.quick{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1.5px solid var(--accent);border-radius:14px;padding:10px 14px;margin:0 0 14px;background:#F8FAFF}
+.quick p{margin:0;flex:1 1 180px;font-size:15px}
+.quick .btn{margin:0}
 header p{margin:0;opacity:.92;font-size:15px}
-.ver{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;background:rgba(255,255,255,.2);padding:3px 10px;border-radius:99px}
+.ver{display:inline-block;margin-left:4px;font-size:13px;font-weight:600;background:rgba(255,255,255,.2);padding:3px 10px;border-radius:99px}
 main{padding:20px}
 .dev{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}
 .dev button{min-height:44px;padding:8px 14px;border-radius:99px;border:1px solid #CBD5E1;background:#fff;font:inherit;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer}
@@ -44,11 +48,11 @@ kbd{font:inherit;font-weight:700;background:var(--soft);border:1px solid var(--l
 <body>
 <header><div class="in">
   <h1>Install SMART autofill</h1>
-  <p>It fills your SMART logbook from SMARTER. About 2 minutes, once per device.</p>
-  <span class="ver" id="ver">Latest version</span>
+  <p>Fills your SMART logbook from SMARTER. Once per device. <span class="ver" id="ver">Latest version</span></p>
 </div></header>
 <main>
   <div class="note warn" id="inapp" hidden></div>
+  <div class="quick" id="quick"><p id="quicktxt">Already set up?</p><a class="btn" id="go1" href="smart-logbook-autofill.user.js">Install SMART autofill</a></div>
   <div class="dev" role="group" aria-label="Your device">
     <button type="button" data-dev="ios">iPhone / iPad</button>
     <button type="button" data-dev="firefox">Firefox</button>
@@ -122,8 +126,11 @@ kbd{font:inherit;font-weight:700;background:var(--soft);border:1px solid var(--l
       '<b class="t">Install the autofill</b><p>Tap the button. Violentmonkey opens: tap <b>Confirm installation</b>.</p>'+install,
       back]}
   };
+  var HELPER={ios:'Userscripts',mac:'Userscripts',firefox:'Violentmonkey',chrome:'Tampermonkey',android:'Violentmonkey'};
+  var AFTER={ios:'Then tap <kbd>ᴀA</kbd> → <b>Userscripts</b> → <b>Install</b>.',mac:'Then click the <b>Userscripts</b> icon → <b>Install</b>.',firefox:'Violentmonkey asks you to confirm.',chrome:'Tampermonkey asks you to confirm.',android:'Violentmonkey asks you to confirm.'};
   function show(d){
     var s=S[d]||S.firefox;
+    document.getElementById('quicktxt').innerHTML='<b>'+HELPER[d]+' already on?</b> '+AFTER[d]+' New here? Follow the steps below.';
     document.getElementById('devnote').innerHTML=s.note;
     document.getElementById('steps').innerHTML=s.steps.map(function(t){return '<li>'+t+'</li>'}).join('');
     [].forEach.call(document.querySelectorAll('[data-dev]'),function(b){b.setAttribute('aria-pressed',String(b.dataset.dev===d))});
