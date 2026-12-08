@@ -1,6 +1,6 @@
 # SMARTER Privacy Notice
 
-**Version 1 · effective 2 December 2026**
+**Version 1.1 · effective 8 December 2026** (1.1: anonymous weekly usage counts)
 SMARTER and SMART Logbook Autofill · © 2026 sproutprincepsgit (the "Owner")
 
 This notice explains what personal data SMARTER handles, under Thailand's Personal Data Protection Act
@@ -27,6 +27,7 @@ see or keep it.
 | Groups you own (sheet name, your email and nickname, rotation) and join requests (email, nickname) | So people can find and join groups | Same |
 | Lists copied from SMART's own menus (courses, places, settings, procedures, and teachers' names) and ward names typed in groups | So SMARTER's menus match SMART's | Same |
 | Error messages, which may include your email | To fix problems | Google Apps Script logs, kept by Google for a limited time |
+| Usage counts: how many people used SMARTER each week, new people, groups used, cases sent to SMART, autofill versions | To know whether SMARTER is used and keep it running | Same. **Counts only, never who:** during the week each person is a short one-way code (from a salt that changes weekly), deleted when the week ends; only the totals are kept |
 
 Maintainers listed by the Owner can see the access list (emails, names, reasons, dates).
 
@@ -70,6 +71,7 @@ for any purpose.
 - Access period and agreement date: while you have access, then up to 1 year so a renewal can be
   checked, unless you ask for deletion earlier.
 - Group cards and join requests: while the group exists; join requests are trimmed automatically.
+- Usage: the weekly codes are deleted when each week ends; the weekly totals (no personal data) are kept.
 - Group sheets and *My logbook*: as long as you or the group owner keep them in Google Drive. Delete
   them there when you no longer need them, and follow the faculty's rules on keeping logbook data.
 

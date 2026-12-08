@@ -9,7 +9,10 @@
      SMART autofill install page (0.5.2). Published by the release workflow to the release repo's GitHub Pages, next to
      smart-logbook-autofill.user.js, which GitHub Pages serves as a page (not a download) so Safari's Userscripts app,
      Violentmonkey and Tampermonkey offer to install it. Shows only the steps for the visitor's device.
-     7 Dec 2026: Install button at the top (quick box) so it is on the first screen above Safari's toolbar on iPhone. -->
+     7 Dec 2026: Install button at the top (quick box) so it is on the first screen above Safari's toolbar on iPhone.
+     8 Dec 2026: footer links to the picture guide and Try it.
+     9 Dec 2026: iPhone, iPad and Mac Safari: the last step no longer says "Check again" (Userscripts can't show it there);
+     the autofill checks in when SMART first opens. Closing </html> added. -->
 <style>
 :root{--grad:linear-gradient(135deg,#1E40AF 0%,#2563EB 55%,#0284C7 100%);--ink:#0F172A;--muted:#475569;--line:#E2E8F0;--accent:#1D4ED8;--green:#1E7A4C;--red:#B4233F;--soft:#F4F6F8}
 *{box-sizing:border-box}
@@ -102,17 +105,20 @@ kbd{font:inherit;font-weight:700;background:var(--soft);border:1px solid var(--l
   var edge=/Edg\//.test(ua);
   var install='<a class="btn" id="go" href="'+FILE+'">Install SMART autofill</a>';
   var back='<b class="t">Go back to SMARTER</b><p>Open SMARTER → your initial → <b>SMART autofill</b> → <b>Check again</b>. It shows <b>Autofill connected</b>. Then <b>Log to SMART</b> fills SMART for you.</p>';
+  // 9 Dec 2026: Userscripts (iPhone, iPad, Mac Safari) can't run inside SMARTER's page, so there is no Check again there:
+  // the autofill checks in the first time SMART opens.
+  var backU='<b class="t">Go back to SMARTER</b><p>Tap <b>Log to SMART</b> (or open SMART once). The autofill checks in, and SMARTER → your initial → <b>SMART autofill</b> then shows <b>Autofill connected</b>.</p>';
   var S={
     ios:{note:'iPhone or iPad: use <b>Safari</b>. Other browsers on iPhone can’t run the autofill.',steps:[
       '<b class="t">Get the Userscripts app</b><p>Free, from the App Store. Open it once.</p><a class="btn alt" href="'+STORE.userscripts+'" target="_blank" rel="noopener">Userscripts on the App Store</a>',
       '<b class="t">Turn it on in Safari</b><p>Settings → <b>Apps</b> → <b>Safari</b> → <b>Extensions</b> → <b>Userscripts</b>: turn it on and allow <b>All Websites</b>.</p>',
       '<b class="t">Install the autofill</b><p>Tap the button. Safari shows the code: that’s expected. Then tap <kbd>ᴀA</kbd> (or the puzzle icon) in the address bar → <b>Userscripts</b> → <b>Install</b>.</p>'+install,
-      back]},
+      backU]},
     mac:{note:'Safari on Mac works the same way as iPhone. Firefox is the easiest choice on a laptop.',steps:[
       '<b class="t">Get the Userscripts app</b><p>Free, from the Mac App Store. Open it once.</p><a class="btn alt" href="'+STORE.userscripts+'" target="_blank" rel="noopener">Userscripts on the App Store</a>',
       '<b class="t">Turn it on in Safari</b><p>Safari → <b>Settings</b> → <b>Extensions</b> → tick <b>Userscripts</b> and allow it on all websites.</p>',
       '<b class="t">Install the autofill</b><p>Click the button, then the <b>Userscripts</b> icon in the toolbar → <b>Install</b>.</p>'+install,
-      back]},
+      backU]},
     firefox:{note:'Firefox with Violentmonkey is the most reliable way on a laptop.',steps:[
       '<b class="t">Add Violentmonkey</b><p>Free Firefox add-on. Click <b>Add to Firefox</b>.</p><a class="btn alt" href="'+STORE.vmFirefox+'" target="_blank" rel="noopener">Violentmonkey for Firefox</a>',
       '<b class="t">Install the autofill</b><p>Click the button. Violentmonkey opens: click <b>Confirm installation</b>. Updates then happen by themselves.</p>'+install,
@@ -147,3 +153,4 @@ kbd{font:inherit;font-weight:700;background:var(--soft);border:1px solid var(--l
 })();
 </script>
 </body>
+</html>

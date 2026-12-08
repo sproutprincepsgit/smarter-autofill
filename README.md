@@ -2,18 +2,19 @@
 
 Browser helper for **SMARTER** (*Student-Made Assistant for Rounds, Tracking & Entry*): it fills your logbook on `smart.med.swu.ac.th`. For students of Srinakharinwirot University.
 
-## Install (one click, updates itself)
+## Install (one page, updates itself)
 
-1. Add **Violentmonkey** to your browser (Chrome, Edge, Firefox, Firefox for Android), or the free **Userscripts** app on iPhone/iPad Safari.
-2. Open:
-   `https://github.com/sproutprincepsgit/smarter-autofill/releases/latest/download/smart-logbook-autofill.user.js`
-3. Click **Confirm installation**.
+Open **https://sproutprincepsgit.github.io/smarter-autofill/** on the device you'll use SMART on. It shows only the steps for that device:
 
-Installed a version from `sproutprincepsgit/smarter` before? It moves here by itself with the next update.
+- **iPhone / iPad / Mac:** Safari with the free **Userscripts** app.
+- **Firefox (laptop or Android):** **Violentmonkey**.
+- **Chrome / Edge:** **Tampermonkey** with *Allow User Scripts* turned on (Chrome no longer runs Violentmonkey).
+
+Had version 2.x or earlier? Remove it first: it can't update itself to the current numbering.
 
 ## Privacy
 
-Runs only in your own browser on `smart.med.swu.ac.th` and talks only to SMART and SMARTER. No passwords, no analytics, nothing sent to the author. See the [Privacy Notice](PRIVACY.md).
+Runs only in your own browser on `smart.med.swu.ac.th` and talks only to SMART and SMARTER. No passwords. The only thing that reaches the author is anonymous weekly counts (how many people use SMARTER, and which autofill versions), never who. See the [Privacy Notice](PRIVACY.md).
 
 ## Licence
 
