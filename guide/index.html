@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#16307a">
 <title>How SMARTER works · picture guide</title>
 <meta name="description" content="A short picture guide to SMARTER: your group's ward list on everyone's phone, and your SMART logbook filled in for you.">
 <!-- © 2026 sproutprincepsgit. All rights reserved. SMARTER 0.6.1 guide, built by docs/guide/build_guide061.py from screens of the real app with made-up patients. -->
@@ -8,7 +8,9 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{margin:0;font:16px/1.55 Inter,-apple-system,"Segoe UI","IBM Plex Sans Thai","Loma",sans-serif;color:var(--ink);background:#fff}
 a{color:var(--blue)}
-header{background:linear-gradient(160deg,#16307a 0%,#2148B8 55%,#0a84c9 100%);color:#fff;padding:22px 20px 20px}
+header{background:linear-gradient(180deg,#16307a 0%,#1d3f9e 45%,#2152c4 100%);color:#fff;padding:calc(env(safe-area-inset-top) + 22px) 20px 20px}
+/* Safari 26 colours the status bar from a bar fixed at the top: the header's blue (theme-color is ignored) */
+.edge{position:fixed;top:0;left:0;right:0;height:max(env(safe-area-inset-top),3px);background:#16307a;z-index:30;pointer-events:none}html{background:#fff}
 .wrap{max-width:1040px;margin:0 auto}
 .logo{font:800 22px/1 Montserrat,Poppins,sans-serif;display:inline-flex;align-items:baseline;color:#fff}.logo i{font-style:normal;display:inline-block;transform:rotate(-7deg);margin-left:1px}
 header h1{font:700 30px/1.15 Poppins,Inter,sans-serif;margin:14px 0 6px;letter-spacing:-.01em;max-width:640px}
@@ -16,7 +18,7 @@ header p{margin:0 0 14px;opacity:.95;max-width:560px}
 .acts{display:flex;gap:10px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:12px;background:#fff;color:var(--blue);font-weight:700;text-decoration:none;font-size:15px}
 .btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
-nav.toc{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap}
+nav.toc{position:sticky;top:env(safe-area-inset-top);z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap}
 nav.toc .wrap{display:flex;gap:4px;padding:8px 14px}
 nav.toc a{display:inline-block;padding:8px 12px;border-radius:99px;text-decoration:none;color:var(--ink2);font-size:14px;font-weight:600}
 nav.toc a:hover,nav.toc a:focus-visible{background:var(--bluebg);color:var(--blue)}
@@ -67,7 +69,7 @@ footer{padding:22px 20px 40px;color:var(--ink3);font-size:13px}footer .wrap{disp
   header{padding:18mm 16mm;break-after:page;height:297mm}
   header h1{font-size:30pt;margin-top:40mm}header p{font-size:13pt}
   .acts .btn{background:#fff;color:var(--blue)}.acts .btn.ghost{display:none}
-  nav.toc,.pick,.top,.noprint{display:none}
+  nav.toc,.pick,.top,.noprint,.edge{display:none}
   main{padding:0}.sec{break-before:page;border:0;padding:0}.sec#start{break-before:auto}
   .q[hidden]{display:block}.ph-only{display:block}
   h2{font-size:20pt}.lead{font-size:10.5pt}
@@ -79,7 +81,7 @@ footer{padding:22px 20px 40px;color:var(--ink3);font-size:13px}footer .wrap{disp
   footer{padding:6mm 0 0}
 }
 </style></head>
-<body><a id="top"></a>
+<body><a id="top"></a><div class="edge" aria-hidden="true"></div>
 <header><div class="wrap"><span class="logo">SMART<i>ER</i></span>
 <h1>Write each case once. SMARTER fills in SMART.</h1>
 <p>Your group’s ward list on everyone’s phone, and your SMART logbook typed in for you. This guide takes five minutes.</p>
