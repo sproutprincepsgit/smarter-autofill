@@ -1,6 +1,6 @@
 # SMARTER Privacy Notice
 
-**Version 1.1 · effective 8 December 2026** (1.1: anonymous weekly usage counts)
+**Version 1.2 · effective 9 December 2026** (1.1: anonymous weekly usage counts; 1.2: Access log sheet)
 SMARTER and SMART Logbook Autofill · © 2026 sproutprincepsgit (the "Owner")
 
 This notice explains what personal data SMARTER handles, under Thailand's Personal Data Protection Act
@@ -22,7 +22,8 @@ see or keep it.
 | Data | Why | Where |
 |---|---|---|
 | Your `@g.swu.ac.th` email | To sign you in and check your access | Google (SMARTER's Script Properties) |
-| The name and reason you type when you ask for access | So a maintainer can decide | Same; deleted once approved or declined |
+| The name and reason you type when you ask for access | So a maintainer can decide | Same; the reason is deleted once approved or declined (the name goes into the Access log below) |
+| Access log: one row per decision (your email and name, the day you asked, the group invite you came from, the terms version you agreed to, the decision, your last day, and the maintainer who decided) | A record of access decisions, and statistics on how many people use SMARTER | A Google Sheet in the Drive of the Owner or a maintainer, shared only with maintainers |
 | Your access period (last day) and the date you agreed to these terms | To let you in or not, and to show you agreed | Same |
 | Groups you own (sheet name, your email and nickname, rotation) and join requests (email, nickname) | So people can find and join groups | Same |
 | Lists copied from SMART's own menus (courses, places, settings, procedures, and teachers' names) and ward names typed in groups | So SMARTER's menus match SMART's | Same |
@@ -68,6 +69,7 @@ for any purpose.
 ## 5. How long it is kept
 
 - Access requests: until a maintainer approves or declines them.
+- Access log rows: while you have an access record, and for 1 year after each decision.
 - Access period and agreement date: while you have access, then up to 1 year so a renewal can be
   checked, unless you ask for deletion earlier.
 - Group cards and join requests: while the group exists; join requests are trimmed automatically.
