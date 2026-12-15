@@ -69,10 +69,12 @@ $('go').onclick=function(){var cid=$('cid').value.trim();if(!/\.apps\.googleuser
     callback:function(r){if(r.error){mark('s2',false,r.error+(r.error_description?': '+r.error_description:''));return}
       tok=r.access_token;mark('s2',true,'Token for '+Math.round((r.expires_in||0)/60)+' min');t0=Date.now();
       run('app_home').then(function(h){var ms=Date.now()-t0;mark('s3',true,'Answered in '+ms+' ms');groups=(h&&h.groups)||[];
-        if(h&&h.email){mark('s4',true,h.email+' · '+groups.length+(groups.length===1?' group: ':' groups: ')+groups.map(function(g){return g.name}).join(', '));$('boot').disabled=!groups.length}
+        if(h&&h.email){mark('s4',true,h.email+' · '+groups.length+(groups.length===1?' group: ':' groups: ')+groups.map(function(g){return g.name}).join(', '));$('boot').disabled=!groups.length;
+          var t1=Date.now();run('app_home').then(function(){$('out').textContent='Second call (warm): '+(Date.now()-t1)+' ms'},function(){})}
         else mark('s4',false,'No email came back: the script did not run as you')},
         function(e){mark('s3',false,e.message)})},
-    error_callback:function(e){mark('s2',false,(e&&e.type)||'Sign-in window closed or blocked')}}).requestAccessToken({prompt:''})};
+    error_callback:function(e){if(tok)return;   /* Google also reports popup_closed after a good sign-in: ignore it then */
+      setTimeout(function(){if(!tok)mark('s2',false,(e&&e.type)||'Sign-in window closed or blocked')},1500)}}).requestAccessToken({prompt:''})};
 $('boot').onclick=function(){if(!groups.length)return;var g=groups[0],t=Date.now();$('out').textContent='Opening '+g.name+'…';
   run('app_boot',[{g:g.id}]).then(function(r){$('out').innerHTML='<b>'+esc(g.name)+'</b> opened in '+(Date.now()-t)+' ms · '+((r&&r.rows)||[]).length+' cases · '+((r&&r.members)||[]).length+' members (counts only)'},
     function(e){$('out').innerHTML='<span class="bad">'+esc(e.message)+'</span>'})};
