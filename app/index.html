@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SMARTER</title>
+<!-- Copyright (c) 2026 sproutprincepsgit. All rights reserved. Proprietary software: see LICENSE.
+     SMARTER Home Screen launcher (TEST, 15 Dec 2026, with app 0.6.5). Add THIS page to the Home Screen: it opens SMARTER inside
+     itself and paints the strip behind the iPhone clock in the sky's colour (SMARTER sends only that colour).
+     It never sees patients: SMARTER runs on Google's own address inside it, and browsers keep the two apart.
+     Safety: no outside code here; the only address it opens is SMARTER_APP from ../app-link.js, and only a script.google.com
+     …/exec address is accepted. If Google sign-in can't happen inside it (Safari often blocks this), it says so after 12 s
+     and offers to open SMARTER normally. -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SMARTER">
+<meta name="theme-color" content="#ffffff" id="tc">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+html,body{margin:0;height:100%;background:#fff;overflow:hidden}
+#bar{position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:#fff;transition:background .4s;z-index:2}
+#app{position:fixed;left:0;right:0;top:env(safe-area-inset-top);bottom:0;width:100%;height:calc(100% - env(safe-area-inset-top));border:0;display:block}
+#help{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:none;align-items:center;justify-content:center;
+  background:#fff;border:1px solid #E5E7EB;border-radius:16px;z-index:3;font:15px/1.45 system-ui,-apple-system,sans-serif;color:#1F2937;padding:16px;text-align:center}
+#help.on{display:flex}
+#help a{display:inline-block;margin-top:14px;padding:12px 20px;border-radius:12px;background:#2A5B4F;color:#fff;text-decoration:none;font-weight:600}
+#help small{display:block;margin-top:14px;color:#6B7280}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<iframe id="app" title="SMARTER" allow="clipboard-write"></iframe>
+<div id="help"><div><b>SMARTER hasn’t answered the launcher.</b><br>Either the iPhone blocked Google sign-in here, or this SMARTER is older than 0.6.6.
+  <br><a id="open" href="#" target="_blank" rel="noopener">Open SMARTER normally</a><small>Launcher test · if SMARTER shows above, it worked</small></div></div>
+<script src="../app-link.js"></script>
+<script>
+(function(){
+  // ?u=<script.google.com …/exec or …/dev link> tries another SMARTER deployment (e.g. your Test deployment); same check below.
+  var qu=new URLSearchParams(location.search).get('u');
+  var u=String(qu||window.SMARTER_APP||''),ok=/^https:\/\/script\.google\.com\/(a\/macros\/[a-z0-9.-]+|macros)\/s\/[A-Za-z0-9_-]+\/(exec|dev)(\?.*)?$/;
+  var help=document.getElementById('help'),bar=document.getElementById('bar'),tc=document.getElementById('tc');
+  if(!ok.test(u)){help.querySelector('b').textContent='SMARTER’s link is missing.';help.classList.add('on');return}
+  document.getElementById('open').href=u;
+  var heard=false,t=setTimeout(function(){if(!heard)help.classList.add('on')},12000);
+  window.addEventListener('message',function(e){
+    if(!/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(e.origin))return;   // only SMARTER, from Google
+    var d=e.data;if(!d||d.smarter!=='sky')return;
+    heard=true;clearTimeout(t);help.classList.remove('on');
+    var c=/^(#[0-9a-f]{3,8}|rgba?\([0-9.,\s%]+\))$/i.test(String(d.col||''))?d.col:'#fff';
+    bar.style.background=c;tc.setAttribute('content',c);document.body.style.background=c;
+  });
+  document.getElementById('app').src=u;
+})();
+</script>
+</body>
+</html>
