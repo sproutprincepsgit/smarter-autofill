@@ -10,7 +10,7 @@
      It never sees patients: SMARTER runs on Google's own address inside it, and browsers keep the two apart.
      Safety: no outside code here; the only address it opens is SMARTER_APP from ../app-link.js, and only a script.google.com
      …/exec address is accepted. If Google sign-in can't happen inside it (Safari often blocks this), it says so after 12 s
-     and offers to open SMARTER normally. -->
+     and offers to open SMARTER normally. 16 Dec 2026: opened in a normal browser tab, it simply goes to SMARTER (no frame). -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -43,6 +43,10 @@ html,body{margin:0;height:100%;background:#fff;overflow:hidden}
   var help=document.getElementById('help'),bar=document.getElementById('bar'),tc=document.getElementById('tc');
   if(!ok.test(u)){help.querySelector('b').textContent='SMARTER’s link is missing.';help.classList.add('on');return}
   document.getElementById('open').href=u;
+  // 16 Dec 2026: in a normal browser tab (not added to the Home Screen) there is no strip to paint, and Firefox/Safari
+  // refuse Google sign-in inside a frame ("Firefox can't open this page"). So just go to SMARTER itself.
+  var home=window.navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+  if(!home||window.top!==window.self){location.replace(u);return}
   var heard=false,t=setTimeout(function(){if(!heard)help.classList.add('on')},12000);
   window.addEventListener('message',function(e){
     if(!/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(e.origin))return;   // only SMARTER, from Google
