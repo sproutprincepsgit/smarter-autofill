@@ -10,13 +10,13 @@
 <link rel="apple-touch-icon" href="app/apple-touch-icon.png?v=ward">
 <!-- Copyright (c) 2026 sproutprincepsgit. All rights reserved. Proprietary software: see LICENSE.
      SMARTER front page & SMART autofill install page. Published by the release workflow to GitHub Pages.
-     17 Dec 2026: SMARTER's Install SMART autofill links to #install (the steps come first on a phone).
+     18 Dec 2026 • Show the 0.6.8 sample ward. Lead with the sample ward and After Rounds. Preserve #install for app links.
      17 Dec 2026: redesigned (navigation bar, product picture, How it works, privacy, install card, footer); the install
      steps and their logic are unchanged. Every page it links to has a way back here. -->
 <style>
 :root{--navy:#0B1B46;--navy2:#132A6B;--blue:#1D4ED8;--blue2:#2563EB;--ink:#0F172A;--ink2:#334155;--muted:#64748B;--line:#E2E8F0;--soft:#F5F8FF;--coral:#FF7A59;--sky:#93C5FD;--green:#15803D;
   --r:16px;--shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px -12px rgba(15,23,42,.18)}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}
+*{box-sizing:border-box}html{scroll-padding-top:72px}
 body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,"IBM Plex Sans Thai","Noto Sans Thai",system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
 a{color:var(--blue)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
@@ -47,9 +47,7 @@ a{color:var(--blue)}
 .film .pl{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--play-bg);box-shadow:inset 0 0 0 1.5px var(--sec-line)}
 .film .pl::before{content:"";border-left:11px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
 .film:hover span{text-decoration:underline}
-.toinst{display:none;font-weight:650;text-decoration:none;padding:6px 4px}
-.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin:26px 0 0;padding:0;list-style:none;font-size:14px;color:var(--hero-ink2)}
-.trust li{display:flex;align-items:center;gap:7px}.trust li::before{content:"";width:16px;height:16px;flex:none;border-radius:50%;background:var(--tick) center/10px no-repeat;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.trial{font-size:14px;color:var(--hero-ink2);margin:14px 0 0}
 .shot{position:relative;justify-self:center;width:min(330px,82vw);margin-top:8px;margin-bottom:-90px}
 /* 17 Dec: a real-looking iPhone: titanium frame, side buttons, black bezel, Dynamic Island with its camera, status bar */
 .phone{position:relative;padding:3.5px;border-radius:58px;
@@ -129,15 +127,15 @@ footer .fine{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);f
 .btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 @media (max-width:900px){
   .nav nav{display:none}.nav .btn{margin-left:auto}
-  .hero .wrap{grid-template-columns:1fr;gap:28px;padding-top:36px}
+  .hero .wrap{grid-template-columns:1fr;gap:20px;padding-top:24px}
   .shot{margin-bottom:-150px;width:min(280px,76vw)}.chip.c1{left:-40px}.chip.c2{right:-34px}
   section.s{padding:56px 0 48px}section.s.tight{padding-top:48px}
-  .toinst{display:inline-block}.card{padding:20px}
-  .grid3,.priv{grid-template-columns:1fr;gap:14px}.inst{grid-template-columns:1fr;gap:24px}.inst .panel{order:-1;padding:20px}   /* the steps first on a phone: SMARTER links straight to #install */
+  .card{padding:20px}
+  .grid3,.priv{grid-template-columns:1fr;gap:14px}.inst{grid-template-columns:1fr;gap:24px}.inst .panel{padding:20px}.inst .aside ul,.inst .aside .kick{display:none}.inst .aside h2{margin-bottom:8px}.inst .aside p{margin-bottom:4px}.inst{gap:12px}
   .cta{padding:30px 24px}footer .cols{grid-template-columns:1fr 1fr}
   .film{margin-left:0}
 }
-@media (max-width:420px){.acts .btn{flex:1 1 100%}.chip{display:none}.trust{font-size:13.5px}}
+@media (max-width:420px){.acts .btn{flex:1 1 100%}.chip{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 /* look A: calm and light */
 body.a{--nav-bg:rgba(255,255,255,.86);--nav-ink:var(--ink);--nav-line:var(--line);--nav-hover:#F1F5F9;--logo-ink:var(--ink);--logo-er:var(--blue2);
@@ -153,23 +151,21 @@ body.a{--nav-bg:rgba(255,255,255,.86);--nav-ink:var(--ink);--nav-line:var(--line
   <nav aria-label="Main">
     <a href="#how">How it works</a><a href="#install">Install</a><a href="guide/">Guide</a><a href="try/">Try it</a>
   </nav>
-  <a class="btn pri sm" data-app href="https://script.google.com/a/macros/g.swu.ac.th/s/AKfycbx3AMRU5XB-tA5l2PNQ1eVAh3FXWvOUlykEyWJqIs45RuYulB54qFWEUgsBaQ2I_kjl/exec">Open SMARTER</a>
+  <a class="btn pri sm" id="openApp" data-app href="https://script.google.com/a/macros/g.swu.ac.th/s/AKfycbx3AMRU5XB-tA5l2PNQ1eVAh3FXWvOUlykEyWJqIs45RuYulB54qFWEUgsBaQ2I_kjl/exec">Open SMARTER</a>
 </div></header>
 <section class="hero"><div class="glow" aria-hidden="true"></div><div class="wrap">
   <div>
     <p class="eyebrow"><span class="dot"></span>Free for medical students on SMART</p>
-    <h1>Write each case once. <em>SMARTER fills in SMART.</em></h1>
-    <p class="lead">Your group keeps the ward list together on every phone. When you’re ready, one tap sends your cases to the SMART logbook. You check each one and save it.</p>
+    <h1>One ward list. <br><em>Less typing in SMART.</em></h1>
+    <p class="lead">Track new admissions and tasks together. Use the same cases to fill your SMART logbook, then review and save.</p>
     <div class="acts">
-      <a class="btn pri" id="openApp" data-app href="https://script.google.com/a/macros/g.swu.ac.th/s/AKfycbx3AMRU5XB-tA5l2PNQ1eVAh3FXWvOUlykEyWJqIs45RuYulB54qFWEUgsBaQ2I_kjl/exec">Open SMARTER</a>
-      <a class="btn sec" href="try/">Try it with made-up patients</a>
-      <a class="film" href="film/"><span class="pl" aria-hidden="true"></span><span>Watch the 1-minute film</span></a>
-      <a class="toinst" href="#install">Install the autofill ↓</a>
+      <a class="btn pri" href="try/">Try a sample ward</a>
+      <a class="film" href="film/"><span class="pl" aria-hidden="true"></span><span>Watch After Rounds</span></a>
     </div>
-    <ul class="trust"><li>Free</li><li>Your own Google account</li><li>No patient names in SMART</li></ul>
+    <p class="trial">Fictional cases. No sign-in needed for the demo.</p>
   </div>
   <div class="shot">
-    <div class="phone" role="img" aria-label="SMARTER on a phone: Ward 8/1 with four made-up patients, their diagnoses with ICD-10 codes, day counts, and a Log all button">
+    <div class="phone" role="img" aria-label="SMARTER on a phone: Ward 8/1 with four made-up patients, their diagnoses with ICD-10 codes, day counts, open tasks and a Log all button">
       <span class="k act"></span><span class="k vu"></span><span class="k vd"></span><span class="k pw"></span>
       <div class="bz"><div class="scr">
         <div class="sb" aria-hidden="true"><span>9:41</span><span class="di"></span><span class="ic">
@@ -191,7 +187,7 @@ body.a{--nav-bg:rgba(255,255,255,.86);--nav-ink:var(--ink);--nav-line:var(--line
   <p class="sub">No double typing at the end of the rotation: the list you already keep becomes your SMART entries.</p>
   <div class="grid3">
     <div class="card"><div class="n">1</div><h3>Keep the ward list together</h3><p>Add a patient once and your whole group sees it: bed, diagnosis with ICD-10, day count, and who’s looking after whom.</p></div>
-    <div class="card"><div class="n">2</div><h3>Log to SMART in one tap</h3><p>SMARTER opens SMART, and the SMART autofill types each case in. You check it and press <b>บันทึก</b>, case by case.</p></div>
+    <div class="card"><div class="n">2</div><h3>Review before saving</h3><p>The autofill enters your cases in SMART. Review them and save together or one at a time. <a href="#install">Set up autofill</a></p></div>
     <div class="card"><div class="n">3</div><h3>Your logbook, for the year</h3><p>Every case you log also goes into your own <b>My logbook</b> sheet in your Google Drive, ready for portfolios and exams.</p></div>
   </div>
 </div></section>
@@ -199,11 +195,11 @@ body.a{--nav-bg:rgba(255,255,255,.86);--nav-ink:var(--ink);--nav-line:var(--line
 <section class="s tight band" id="privacy"><div class="wrap">
   <p class="kick">Privacy</p>
   <h2>Built for patient data from day one</h2>
-  <p class="sub">SMARTER runs on your university Google account. The author never sees your patients.</p>
+  <p class="sub">Sign in with your university Google account. Your group keeps its ward list in Google Drive.</p>
   <div class="priv">
     <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h3>Stays with your group</h3><p>Patients live in a Google Sheet in your organiser’s Drive, shared only with your group. Access ends when the rotation does.</p></div>
     <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><path d="M4 20 20 4"/></svg></div><h3>No names to SMART</h3><p>A short case label on the ward and no names for OPD. What goes into SMART is what SMART asks for, and you check every case.</p></div>
-    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Patients stay out of the author’s hands</h3><p>The autofill runs only in your own browser, on SMART and your SMARTER page. The author gets weekly totals (never who), SMART’s menu names, and the feedback you choose to send.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>What the maintainer sees</h3><p>Access requests, usage counts and feedback are separate from your group’s patient records. See the privacy notice for details.</p></div>
   </div>
   <a class="more" href="https://github.com/sproutprincepsgit/smarter-autofill/blob/main/PRIVACY.md">Read the privacy notice ›</a>
 </div></section>
@@ -212,13 +208,13 @@ body.a{--nav-bg:rgba(255,255,255,.86);--nav-ink:var(--ink);--nav-line:var(--line
   <div class="aside">
     <p class="kick">Install</p>
     <h2>Add the SMART autofill</h2>
-    <p>The small helper that fills SMART for you. Set it up once on each phone or computer you log from: it takes about two minutes.</p>
+    <p>Use the ward list without installing anything. To fill SMART, set up the helper once on each device you log from.</p>
     <ul>
       <li><b>Phone:</b> iPhone and iPad use Safari with the free Userscripts app.</li>
       <li><b>Laptop:</b> Firefox with Violentmonkey is the most reliable.</li>
       <li><b>Updates:</b> SMARTER tells you when there’s a new version.</li>
     </ul>
-    <a class="pics" href="guide/#af-install">Step by step with pictures ›</a>
+    <a class="pics" href="guide/#af-install">iPhone setup with pictures ›</a>
   </div>
   <div class="panel">
     <div class="note warn" id="inapp" hidden></div>
@@ -247,7 +243,7 @@ body.a{--nav-bg:rgba(255,255,255,.86);--nav-ink:var(--ink);--nav-line:var(--line
   <div class="cols">
     <div><a class="logo f" href="./" aria-label="SMARTER home"><b>SM</b>ART<i>ER</i></a><p style="margin:0;max-width:24em">Your group’s ward list on everyone’s phone, and your SMART logbook filled in for you. Made by a medical student.</p></div>
     <div><h4>SMARTER</h4><ul><li><a data-app href="https://script.google.com/a/macros/g.swu.ac.th/s/AKfycbx3AMRU5XB-tA5l2PNQ1eVAh3FXWvOUlykEyWJqIs45RuYulB54qFWEUgsBaQ2I_kjl/exec">Open SMARTER</a></li><li><a href="try/">Try it</a></li><li><a href="film/">The film</a></li><li><a href="guide/">Guide</a></li></ul></div>
-    <div><h4>Autofill</h4><ul><li><a href="#install">Install</a></li><li><a href="guide/#af-install">With pictures</a></li><li><a href="https://smart.med.swu.ac.th/" target="_blank" rel="noopener">SMART</a></li></ul></div>
+    <div><h4>Autofill</h4><ul><li><a href="#install">Install</a></li><li><a href="guide/#af-install">iPhone pictures</a></li><li><a href="https://smart.med.swu.ac.th/" target="_blank" rel="noopener">SMART</a></li></ul></div>
     <div><h4>About</h4><ul><li><a href="https://github.com/sproutprincepsgit/smarter-autofill/blob/main/PRIVACY.md">Privacy</a></li><li><a href="https://github.com/sproutprincepsgit/smarter-autofill/blob/main/TERMS.md">Terms</a></li><li><a href="https://github.com/sproutprincepsgit/smarter-autofill/blob/main/LICENSE">Licence</a></li><li><a href="mailto:smarter.app.th@gmail.com">Contact</a></li></ul></div>
   </div>
   <p class="fine">© 2026 sproutprincepsgit. The autofill runs only in your own browser, on smart.med.swu.ac.th and your SMARTER page.</p>
