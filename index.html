@@ -2,46 +2,53 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Install SMART autofill · SMARTER</title>
-<meta name="description" content="Install the SMART Logbook Autofill for SMARTER on your iPhone, iPad or laptop.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SMARTER · Ward board &amp; SMART logbook autofill</title>
+<meta name="description" content="SMARTER: your group’s ward list on everyone’s phone, and your SMART logbook filled in for you. Open SMARTER, try it, watch the film, or install the SMART autofill.">
 <!-- Copyright (c) 2026 sproutprincepsgit. All rights reserved. Proprietary software: see LICENSE.
-     SMART autofill install page (0.5.2). Published by the release workflow to the release repo's GitHub Pages, next to
+     SMARTER front page & SMART autofill install page. Published by the release workflow to GitHub Pages, next to
      smart-logbook-autofill.user.js, which GitHub Pages serves as a page (not a download) so Safari's Userscripts app,
      Violentmonkey and Tampermonkey offer to install it. Shows only the steps for the visitor's device.
-     7 Dec 2026: Install button at the top (quick box) so it is on the first screen above Safari's toolbar on iPhone.
-     8 Dec 2026: footer links to the picture guide and Try it.
-     9 Dec 2026: iPhone, iPad and Mac Safari: the last step no longer says "Check again" (Userscripts can't show it there);
-     the autofill checks in when SMART first opens. Closing </html> added.
-     11 Dec 2026: less on the first screen: one Install button (in its step), "already have it" and the 2.x note moved below the
-     steps. iPhone steps corrected from real screenshots: Allow Extension, then Other Websites → Allow; the menu is the ☰ button
-     left of the address. Each iPhone step links to the picture guide. -->
+     16 Dec 2026: top SMARTER hero with Open SMARTER (from app-link.js), Try it and Watch the film; SMART linked in step 4. -->
 <style>
-:root{--grad:linear-gradient(135deg,#1E40AF 0%,#2563EB 55%,#0284C7 100%);--ink:#0F172A;--muted:#475569;--line:#E2E8F0;--accent:#1D4ED8;--green:#1E7A4C;--red:#B4233F;--soft:#F4F6F8}
+:root{--grad:linear-gradient(135deg,#1E40AF 0%,#2563EB 55%,#0284C7 100%);--ink:#0F172A;--muted:#475569;--line:#E2E8F0;--accent:#1D4ED8;--green:#1E7A4C;--red:#B4233F;--soft:#F4F6F8;--coral:#FF8364}
 *{box-sizing:border-box}
-body{margin:0;font:16px/1.55 "IBM Plex Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff}
-header{background:var(--grad);color:#fff;padding:18px 20px 16px}
+body{margin:0;font:16px/1.5 "IBM Plex Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff}
+header{background:linear-gradient(180deg,#16307A 0%,#1E42A8 55%,#2152C4 100%);color:#fff;padding:calc(env(safe-area-inset-top) + 16px) 20px 16px}
+.edge{position:fixed;top:0;left:0;right:0;height:max(env(safe-area-inset-top),3px);background:#16307A;z-index:30;pointer-events:none}
 header .in,main{max-width:640px;margin:0 auto}
-h1{font-size:22px;margin:0 0 2px;line-height:1.25}
-header p{margin:0;opacity:.92;font-size:15px}
-.ver{display:inline-block;margin-left:4px;font-size:13px;font-weight:600;background:rgba(255,255,255,.2);padding:3px 10px;border-radius:99px}
-main{padding:20px}
-.dev{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}
-.dev button{min-height:44px;padding:8px 14px;border-radius:99px;border:1px solid #CBD5E1;background:#fff;font:inherit;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer}
+header .in{max-width:600px}   /* main's 640 includes its 20px padding: same left edge as the steps */
+.brand{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 6px}
+.logo{font:800 24px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.01em;display:inline-flex;align-items:baseline;color:#fff}
+.logo b{color:var(--coral);font-weight:inherit}
+.logo i{font-style:normal;color:#93C5FD;display:inline-block;transform:rotate(-7deg);transform-origin:30% 80%;margin-left:1px}
+.gtop{color:rgba(255,255,255,.9);font-size:14px;font-weight:600;text-decoration:none}.gtop:hover{text-decoration:underline}
+header p.tag{margin:0 0 12px;opacity:.94;font-size:15px;line-height:1.4}
+.hero-acts{display:flex;gap:8px;flex-wrap:wrap}
+.hero-acts a.btn{margin:0;padding:8px 15px;font-size:15px;min-height:44px;border-radius:11px}
+.btn.hero-main{background:#fff;color:#173B9E}
+.btn.hero-ghost{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.52)}
+.sec-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 10px;margin:0 0 10px}
+h1{font-size:20px;margin:0;line-height:1.25}
+.ver{display:inline-block;font-size:12.5px;font-weight:600;background:#EFF4FF;color:#1E3A8A;border:1px solid #DBE5FF;padding:2px 9px;border-radius:99px}
+main{padding:16px 20px 20px}
+.dev{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.dev button{min-height:44px;padding:7px 13px;border-radius:99px;border:1px solid #CBD5E1;background:#fff;font:inherit;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer}
 .dev button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
-.note{border-radius:12px;padding:12px 14px;margin:0 0 16px;font-size:15px}
+.note{border-radius:12px;padding:10px 13px;margin:0 0 14px;font-size:14.5px}
 .note.warn{background:#FFF7ED;border:1px solid #FED7AA;color:#7C2D12}
 .note.info{background:#EFF4FF;border:1px solid #DBE5FF;color:#1E3A8A}
 .pics{display:inline-block;margin-top:2px;font-size:14px;color:var(--accent);font-weight:600;text-decoration:none}.pics:hover{text-decoration:underline}
 .after{font-size:15px;color:var(--muted);margin:4px 0 14px}
 ol.steps{list-style:none;counter-reset:s;margin:0;padding:0}
-ol.steps>li{counter-increment:s;position:relative;padding:0 0 18px 48px}
-ol.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--grad);color:#fff;font-weight:700;display:grid;place-items:center}
-ol.steps>li b.t{display:block;font-size:17px;margin:4px 0 2px}
+ol.steps>li{counter-increment:s;position:relative;padding:0 0 16px 46px}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--grad);color:#fff;font-weight:700;display:grid;place-items:center;font-size:15px}
+ol.steps>li b.t{display:block;font-size:16.5px;margin:3px 0 2px}
 ol.steps p{margin:4px 0;color:var(--muted)}
+ol.steps p a{color:var(--accent);font-weight:600}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;margin:6px 0 2px;border-radius:12px;background:var(--accent);color:#fff;font-weight:700;text-decoration:none;font-size:16px}
 .btn.alt{background:#fff;color:var(--accent);border:1.5px solid var(--accent)}
-.btn:focus-visible,button:focus-visible{outline:3px solid #93C5FD;outline-offset:2px}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #93C5FD;outline-offset:2px}
 details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:6px 0 16px}
 summary{cursor:pointer;font-weight:700;min-height:28px}
 details p,details li{color:var(--muted);font-size:15px}
@@ -51,12 +58,19 @@ kbd{font:inherit;font-weight:700;background:var(--soft);border:1px solid var(--l
 </style>
 </head>
 <body>
+<div class="edge" aria-hidden="true"></div>
 <header><div class="in">
-  <h1>Install SMART autofill</h1>
-  <p>Fills your SMART logbook from SMARTER. Once per device. <span class="ver" id="ver">Latest version</span></p>
+  <div class="brand"><span class="logo" aria-label="SMARTER"><b>SM</b>ART<i>ER</i></span><a class="gtop" href="guide/">Picture guide ›</a></div>
+  <p class="tag">Your group’s ward list on everyone’s phone, and your SMART logbook filled in for you.</p>
+  <div class="hero-acts">
+    <a class="btn hero-main" id="openApp" data-app href="https://script.google.com/a/macros/g.swu.ac.th/s/AKfycbx3AMRU5XB-tA5l2PNQ1eVAh3FXWvOUlykEyWJqIs45RuYulB54qFWEUgsBaQ2I_kjl/exec">Open SMARTER</a>
+    <a class="btn hero-ghost" href="try/">Try it</a>
+    <a class="btn hero-ghost" href="film/">Watch the film</a>
+  </div>
 </div></header>
 <main>
   <div class="note warn" id="inapp" hidden></div>
+  <div class="sec-h"><h1>Install SMART autofill</h1><span class="ver" id="ver">Latest version</span></div>
   <div class="dev" role="group" aria-label="Your device">
     <button type="button" data-dev="ios">iPhone / iPad</button>
     <button type="button" data-dev="firefox">Firefox</button>
@@ -84,6 +98,7 @@ kbd{font:inherit;font-weight:700;background:var(--soft);border:1px solid var(--l
   <a href="https://github.com/sproutprincepsgit/smarter-autofill/blob/main/TERMS.md">Terms</a> ·
   <a href="mailto:smarter.app.th@gmail.com">smarter.app.th@gmail.com</a>
 </footer>
+<script src="app-link.js"></script>
 <script>
 (function(){
   'use strict';
@@ -107,10 +122,11 @@ kbd{font:inherit;font-weight:700;background:var(--soft);border:1px solid var(--l
   var edge=/Edg\//.test(ua);
   var install='<a class="btn" id="go" href="'+FILE+'">Install SMART autofill</a>';
   var PICS='<a class="pics" href="guide/#af-install">See it with pictures ›</a>';
-  var back='<b class="t">Go back to SMARTER</b><p>Open SMARTER → your initial → <b>SMART autofill</b> → <b>Check again</b>. It shows <b>Autofill connected</b>. Then <b>Log to SMART</b> fills SMART for you.</p>';
+  var SMART_LINK='<a href="https://smart.med.swu.ac.th/" target="_blank" rel="noopener">SMART</a>';
+  var back='<b class="t">Go back to SMARTER</b><p>Open SMARTER → your initial → <b>SMART autofill</b> → <b>Check again</b>. It shows <b>Autofill connected</b>. Then <b>Log to SMART</b> opens '+SMART_LINK+' and fills SMART for you.</p>';
   // 9 Dec 2026: Userscripts (iPhone, iPad, Mac Safari) can't run inside SMARTER's page, so there is no Check again there:
   // the autofill checks in the first time SMART opens.
-  var backU='<b class="t">Go back to SMARTER</b><p>Tap <b>Log to SMART</b> (or open SMART once). The autofill checks in, and SMARTER → your initial → <b>SMART autofill</b> then shows <b>Autofill connected</b>.</p>';
+  var backU='<b class="t">Go back to SMARTER</b><p>Tap <b>Log to SMART</b> (or open '+SMART_LINK+' once). The autofill checks in, and SMARTER → your initial → <b>SMART autofill</b> then shows <b>Autofill connected</b>.</p>';
   var S={
     ios:{note:'iPhone or iPad: use <b>Safari</b>. Other browsers on iPhone can’t run the autofill.',steps:[
       '<b class="t">Get the Userscripts app</b><p>Free, from the App Store. Open it once.</p><a class="btn alt" href="'+STORE.userscripts+'" target="_blank" rel="noopener">Userscripts on the App Store</a>',
@@ -153,6 +169,9 @@ kbd{font:inherit;font-weight:700;background:var(--soft);border:1px solid var(--l
   show(detect());
   /* Show the version on offer: read it from the file's header (same site) */
   try{fetch(FILE,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/@version\s+([0-9.]+)/.exec(t||'');if(m)document.getElementById('ver').textContent='Version '+m[1]}).catch(function(){})}catch(e){}
+  if(typeof SMARTER_APP==='string'&&/^https:\/\/script\.google\.com\/[^?#]*\/exec$/.test(SMARTER_APP)){
+    [].forEach.call(document.querySelectorAll('a[data-app]'),function(a){a.href=SMARTER_APP});
+  }
 })();
 </script>
 </body>
