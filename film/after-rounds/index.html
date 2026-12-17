@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- After Rounds / Cut 05 / 17 Dec 2026 • SMARTER 0.6.7 launch film • original local production. Keep the stage sized when the landscape header is hidden. -->
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="en"><head><!-- 18 Dec 2026 • Between Rounds II starts on play. --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>After Rounds · A SMARTER film</title><meta name="theme-color" content="#050a14">
 <style>
 :root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;background:#050a14;color:#f6f9ff}*{box-sizing:border-box}body{margin:0}main{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100vh;height:100dvh;max-width:2100px;margin:auto;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
@@ -15,7 +15,7 @@ footer{height:74px;gap:14px}footer span{color:#d0dbf0;font-size:14px;font-varian
 <button id="start" disabled>Loading film…</button><div id="hint" role="status" hidden></div></section>
 <footer><button id="play" disabled aria-label="Play"></button><span id="clock">0:00</span>
 <input type="range" id="seek" min="0" max="70" value="0" step="0.01" aria-label="Film time"><span>1:10</span>
-
+<button type="button" id="volume" aria-label="Mute"></button>
 <button id="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button></footer></main>
 <details><summary>Read the film and demo notes</summary>
 <p><b>Morning rounds, 06:42.</b> Mai posts the ward list. Fon replies, “Can you add the diagnosis?” A teammate offers to update it. By evening rounds the list has been sent again. Then another message arrives. “New admission. Who’s taking it?” Did we miss anyone?</p>
@@ -25,8 +25,9 @@ footer{height:74px;gap:14px}footer span{color:#d0dbf0;font-size:14px;font-varian
 <p><b>19:04.</b> Mai asks, “Dinner?” “On my way.”</p>
 <p>Better rounds. Easier logbooks. <a href="../../try/index.html">Try SMARTER with sample cases</a>.</p>
 <p>SMARTER 0.6.7. The ward and autofill screens use the app with fictional cases. The chat and labels are illustrations. The SMART sign-in and menu use parts of iPhone captures. The entry form is reconstructed from a mobile reference with fictional people, dates and courses. Playback is condensed. No live records were created.</p>
+<p>Music · Between Rounds II</p>
 </details>
-
+<audio id="score" preload="none" src="between-rounds-ii.m4a"></audio>
 <script>
 /* After Rounds • Cut 05 • 17 Dec 2026 • SMARTER 0.6.7 • fictional LINE chat, stickers and recorded-layout SMART reconstruction. */
 const canvas=document.querySelector('canvas'),c=canvas.getContext('2d',{alpha:false}),D=70;
@@ -521,18 +522,75 @@ function progress(){
  if(!drag)seek.value=position;seek.style.setProperty('--progress',(position/D*100)+'%');
  clock.textContent=timeLabel(position);seek.setAttribute('aria-valuetext',timeLabel(position)+' of 1:10')
 }
-let follow=()=>base+(performance.now()-baseMs)/1000, baseMs=0;
+let follow=()=>base+(performance.now()-baseMs)/1000, beginMusic=()=>{},stopMusic=()=>{},jumpMusic=()=>{},baseMs=0;
+// 18 Dec 2026 • Between Rounds II. The audio clock keeps the film in sync when buffering.
+const music=$('score'),vol=$('volume'),freeClock=follow;
+let synced=true,attempt=0,stallTimer;
+// Download once so seeking works even when a static host ignores HTTP Range.
+async function prepareScore(){
+ if(location.protocol==='file:')return;
+ const request=new AbortController();
+ const timer=setTimeout(()=>request.abort(),15000);
+ try{
+  const response=await fetch(music.src,{signal:request.signal});
+  if(!response.ok)throw new Error('Missing score');
+  const data=await response.blob();
+  music.src=URL.createObjectURL(data.slice(0,data.size,'audio/mp4'));
+  music.preload='auto';
+ }catch{
+  music.removeAttribute('src');
+ }finally{clearTimeout(timer)}
+}
+function speaker(){
+ vol.innerHTML=icon('<path fill="currentColor" d="M3 9v6h4l5 4V5L7 9z"/>'+
+  (music.muted?'<path d="M16 9l6 6m0-6-6 6"/>':'<path d="M16 9q3 3 0 6m3-9q6 6 0 12"/>'));
+ vol.title=music.muted?'Unmute':'Mute';
+ vol.setAttribute('aria-label',vol.title);
+}
+speaker();
+vol.onclick=()=>{music.muted=!music.muted;speaker()};
+function continueSilently(){
+ if(!synced||!active)return;
+ synced=false;stopMusic();vol.hidden=true;
+ base=position;baseMs=performance.now();
+ const hint=$('hint');
+ hint.textContent='Sound unavailable. Playing without music.';
+ hint.hidden=false;setTimeout(()=>{hint.hidden=true},3500);
+}
+function checkBuffer(){
+ clearTimeout(stallTimer);
+ if(active&&synced)stallTimer=setTimeout(continueSilently,8000);
+}
+music.addEventListener('error',continueSilently);
+music.addEventListener('waiting',checkBuffer);
+music.addEventListener('playing',()=>clearTimeout(stallTimer));
+music.addEventListener('pause',()=>{
+ if(synced&&active&&music.paused&&!music.ended&&!music.error)stop();
+});
+follow=()=>synced?(music.ended?D:music.currentTime):freeClock();
+stopMusic=()=>{attempt++;clearTimeout(stallTimer);music.pause()};
+jumpMusic=()=>{if(synced&&!music.error)music.currentTime=position};
+beginMusic=()=>{
+ if(!synced)return;
+ if(!music.src||music.error){continueSilently();return}
+ const id=++attempt;
+ checkBuffer();
+ try{
+  jumpMusic();
+  music.play().catch(()=>{if(id===attempt)continueSilently()});
+ }catch{continueSilently()}
+};
 
 function tick(){
  if(!active)return;
  position=Math.min(D,Math.max(0,follow()));display();progress();
- if(position>=D-.017){position=D;active=false;ui();progress();return}
+ if(position>=D-.017){position=D;active=false;stopMusic();ui();progress();return}
  raf=requestAnimationFrame(tick)
 }
-function go(){if(!ready||active)return;if(position>=D-.017)position=0;opening=false;active=true;base=position;baseMs=performance.now();ui();tick()}
-function stop(){active=false;cancelAnimationFrame(raf);ui()}
+function go(){if(!ready||active)return;if(position>=D-.017)position=0;opening=false;active=true;base=position;baseMs=performance.now();beginMusic();ui();tick()}
+function stop(){active=false;stopMusic();cancelAnimationFrame(raf);ui()}
 function toggle(){if(active)stop();else go()}
-function seekTo(v){position=Math.max(0,Math.min(D,v));base=position;baseMs=performance.now();opening=false;display(true);ui();progress()}
+function seekTo(v){position=Math.max(0,Math.min(D,v));base=position;baseMs=performance.now();opening=false;jumpMusic();display(true);ui();progress()}
 start.onclick=play.onclick=canvas.onclick=toggle;
 seek.onpointerdown=()=>{was=active;drag=true;stop()};seek.oninput=()=>seekTo(+seek.value);
 function finishDrag(){if(!drag)return;drag=false;if(was&&position<D)go()}
@@ -562,7 +620,7 @@ const data={
  "open2": "stills/open2.png",
  "done": "stills/done.png"
 };
-Promise.all(Object.entries(data).map(async ([key,src])=>{let im=new Image();images[key]=im;im.src=src;await im.decode()})).then(()=>{
+Promise.all([prepareScore(),...Object.entries(data).map(async ([key,src])=>{let im=new Image();images[key]=im;im.src=src;await im.decode()})]).then(()=>{
  ready=true;start.disabled=false;play.disabled=false;layout();ui()
 }).catch(()=>{start.innerText='Film unavailable. Reload to retry.'})
 </script></body></html>
