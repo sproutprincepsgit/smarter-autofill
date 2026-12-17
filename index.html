@@ -3,101 +3,229 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SMARTER · Ward board &amp; SMART logbook autofill</title>
-<meta name="description" content="SMARTER: your group’s ward list on everyone’s phone, and your SMART logbook filled in for you. Open SMARTER, try it, watch the film, or install the SMART autofill.">
+<title>SMARTER · Ward list and SMART logbook, done once</title>
+<meta name="description" content="SMARTER keeps your group’s ward list on everyone’s phone and fills in your SMART logbook for you. Free, made by a medical student.">
+<meta name="theme-color" content="#0B1B46">
+<link rel="icon" href="app/icon-192.png">
+<link rel="apple-touch-icon" href="app/apple-touch-icon.png">
 <!-- Copyright (c) 2026 sproutprincepsgit. All rights reserved. Proprietary software: see LICENSE.
-     SMARTER front page & SMART autofill install page. Published by the release workflow to GitHub Pages, next to
-     smart-logbook-autofill.user.js, which GitHub Pages serves as a page (not a download) so Safari's Userscripts app,
-     Violentmonkey and Tampermonkey offer to install it. Shows only the steps for the visitor's device.
-     16 Dec 2026: top SMARTER hero with Open SMARTER (from app-link.js), Try it and Watch the film; SMART linked in step 4. -->
+     SMARTER front page & SMART autofill install page. Published by the release workflow to GitHub Pages.
+     17 Dec 2026: SMARTER's Install SMART autofill links to #install (the steps come first on a phone).
+     17 Dec 2026: redesigned (navigation bar, product picture, How it works, privacy, install card, footer); the install
+     steps and their logic are unchanged. Every page it links to has a way back here. -->
 <style>
-:root{--grad:linear-gradient(135deg,#1E40AF 0%,#2563EB 55%,#0284C7 100%);--ink:#0F172A;--muted:#475569;--line:#E2E8F0;--accent:#1D4ED8;--green:#1E7A4C;--red:#B4233F;--soft:#F4F6F8;--coral:#FF8364}
-*{box-sizing:border-box}
-body{margin:0;font:16px/1.5 "IBM Plex Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff}
-header{background:linear-gradient(180deg,#16307A 0%,#1E42A8 55%,#2152C4 100%);color:#fff;padding:calc(env(safe-area-inset-top) + 16px) 20px 16px}
-.edge{position:fixed;top:0;left:0;right:0;height:max(env(safe-area-inset-top),3px);background:#16307A;z-index:30;pointer-events:none}
-header .in,main{max-width:640px;margin:0 auto}
-header .in{max-width:600px}   /* main's 640 includes its 20px padding: same left edge as the steps */
-.brand{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 6px}
-.logo{font:800 24px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.01em;display:inline-flex;align-items:baseline;color:#fff}
-.logo b{color:var(--coral);font-weight:inherit}
-.logo i{font-style:normal;color:#93C5FD;display:inline-block;transform:rotate(-7deg);transform-origin:30% 80%;margin-left:1px}
-.gtop{color:rgba(255,255,255,.9);font-size:14px;font-weight:600;text-decoration:none}.gtop:hover{text-decoration:underline}
-header p.tag{margin:0 0 12px;opacity:.94;font-size:15px;line-height:1.4}
-.hero-acts{display:flex;gap:8px;flex-wrap:wrap}
-.hero-acts a.btn{margin:0;padding:8px 15px;font-size:15px;min-height:44px;border-radius:11px}
-.btn.hero-main{background:#fff;color:#173B9E}
-.btn.hero-ghost{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.52)}
-.sec-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 10px;margin:0 0 10px}
-h1{font-size:20px;margin:0;line-height:1.25}
-.ver{display:inline-block;font-size:12.5px;font-weight:600;background:#EFF4FF;color:#1E3A8A;border:1px solid #DBE5FF;padding:2px 9px;border-radius:99px}
-main{padding:16px 20px 20px}
-.dev{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
-.dev button{min-height:44px;padding:7px 13px;border-radius:99px;border:1px solid #CBD5E1;background:#fff;font:inherit;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer}
-.dev button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
-.note{border-radius:12px;padding:10px 13px;margin:0 0 14px;font-size:14.5px}
-.note.warn{background:#FFF7ED;border:1px solid #FED7AA;color:#7C2D12}
-.note.info{background:#EFF4FF;border:1px solid #DBE5FF;color:#1E3A8A}
-.pics{display:inline-block;margin-top:2px;font-size:14px;color:var(--accent);font-weight:600;text-decoration:none}.pics:hover{text-decoration:underline}
-.after{font-size:15px;color:var(--muted);margin:4px 0 14px}
+:root{--navy:#0B1B46;--navy2:#132A6B;--blue:#1D4ED8;--blue2:#2563EB;--ink:#0F172A;--ink2:#334155;--muted:#64748B;--line:#E2E8F0;--soft:#F5F8FF;--coral:#FF7A59;--sky:#93C5FD;--green:#15803D;
+  --r:16px;--shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px -12px rgba(15,23,42,.18)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,"IBM Plex Sans Thai","Noto Sans Thai",system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.edge{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--nav-bg);z-index:40}
+/* nav */
+.nav{position:sticky;top:0;z-index:30;background:var(--nav-bg);color:var(--nav-ink);border-bottom:1px solid var(--nav-line);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);padding-top:env(safe-area-inset-top)}
+.nav .wrap{display:flex;align-items:center;gap:18px;height:60px}
+.logo{font:800 22px/1 -apple-system,system-ui,"Segoe UI",sans-serif;letter-spacing:.01em;display:inline-flex;align-items:baseline;color:var(--logo-ink);text-decoration:none}
+.logo b{color:var(--coral);font-weight:inherit}.logo i{font-style:normal;color:var(--logo-er);display:inline-block;transform:rotate(-7deg);transform-origin:30% 80%;margin-left:1px}
+.nav nav{display:flex;gap:4px;margin-left:auto}
+.nav nav a{color:inherit;text-decoration:none;font-size:15px;font-weight:550;padding:8px 12px;border-radius:10px;opacity:.86}.nav nav a:hover{opacity:1;background:var(--nav-hover)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font:inherit;font-weight:650;font-size:16px;text-decoration:none;cursor:pointer;border:0;transition:transform .15s ease-out,box-shadow .15s ease-out,background-color .15s}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:var(--blue);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.15) inset,0 6px 16px -6px rgba(29,78,216,.55)}.btn.pri:hover{background:#1E40AF}
+.btn.sec{background:var(--sec-bg);color:var(--sec-ink);box-shadow:inset 0 0 0 1.5px var(--sec-line)}.btn.sec:hover{background:var(--sec-hover)}
+.btn.sm{min-height:44px;padding:0 16px;font-size:15px;border-radius:11px}
+.nav .btn{margin-left:6px}
+/* hero */
+.hero{background:var(--hero-bg);color:var(--hero-ink);overflow:hidden;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding-top:64px;padding-bottom:0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:650;letter-spacing:.02em;color:var(--eyebrow);background:var(--eyebrow-bg);padding:6px 12px;border-radius:99px;margin:0 0 18px}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:#22C55E}
+.hero h1{font-size:clamp(34px,5.2vw,56px);line-height:1.06;letter-spacing:-.025em;margin:0 0 18px;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--h1-em)}
+.hero p.lead{font-size:clamp(17px,1.6vw,19.5px);line-height:1.55;color:var(--hero-ink2);margin:0 0 28px;max-width:34em}
+.acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.film{display:inline-flex;align-items:center;gap:10px;color:var(--hero-ink);text-decoration:none;font-weight:650;padding:6px 4px;margin-left:6px}
+.film .pl{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--play-bg);box-shadow:inset 0 0 0 1.5px var(--sec-line)}
+.film .pl::before{content:"";border-left:11px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.film:hover span{text-decoration:underline}
+.toinst{display:none;font-weight:650;text-decoration:none;padding:6px 4px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin:26px 0 0;padding:0;list-style:none;font-size:14px;color:var(--hero-ink2)}
+.trust li{display:flex;align-items:center;gap:7px}.trust li::before{content:"";width:16px;height:16px;flex:none;border-radius:50%;background:var(--tick) center/10px no-repeat;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.shot{position:relative;justify-self:center;width:min(330px,82vw);margin-top:8px;margin-bottom:-90px}
+.phone{position:relative;border-radius:46px;background:#0B0F19;padding:11px;box-shadow:0 40px 80px -30px rgba(2,6,23,.55),0 0 0 1.5px rgba(255,255,255,.08) inset}
+.phone img{display:block;width:100%;height:auto;border-radius:36px;aspect-ratio:390/780;object-fit:cover;object-position:top}
+.phone::after{content:"";position:absolute;top:21px;left:50%;width:32%;height:24px;transform:translateX(-50%);background:#0B0F19;border-radius:14px}
+.glow{position:absolute;inset:auto -40% -30% -40%;height:70%;background:var(--glow);filter:blur(10px);pointer-events:none}
+.chip{position:absolute;display:flex;align-items:center;gap:8px;background:#fff;color:var(--ink);border-radius:14px;padding:10px 13px;font-size:13.5px;font-weight:600;box-shadow:var(--shadow);white-space:nowrap}
+.chip small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.chip .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:15px;flex:none}
+.chip.c1{left:-64px;top:28%}.chip.c1 .ic{background:#DCFCE7;color:var(--green)}
+.chip.c2{right:-54px;top:58%}.chip.c2 .ic{background:#DBEAFE;color:var(--blue)}
+/* sections */
+section.s{padding:88px 0 64px}section.s.tight{padding-top:64px}
+.kick{font-size:13.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin:0 0 10px}
+h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.02em;line-height:1.15;margin:0 0 14px}
+.sub{color:var(--muted);font-size:17.5px;max-width:40em;margin:0 0 36px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.card .n{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--soft);color:var(--blue);font-weight:800;margin:0 0 16px}
+.card h3{font-size:18.5px;margin:0 0 8px;letter-spacing:-.01em}
+.card p{margin:0;color:var(--ink2);font-size:15.5px}
+.band{background:var(--soft)}
+.priv{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.priv .card{background:transparent;border:0;box-shadow:none;padding:0}
+.priv .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#fff;box-shadow:var(--shadow);margin:0 0 14px;color:var(--blue)}
+.priv .ic svg{width:22px;height:22px}
+.more{display:inline-block;padding:8px 0;margin-top:18px;font-weight:650;text-decoration:none}.more:hover{text-decoration:underline}
+/* install */
+.inst{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:var(--shadow)}
+.ver{display:inline-block;font-size:13px;font-weight:650;background:var(--soft);color:var(--navy2);border:1px solid #DBE5FF;padding:3px 10px;border-radius:99px;vertical-align:middle;margin-left:6px}
+.dev{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px;padding:4px;background:#F1F5F9;border-radius:14px}
+.dev button{flex:1 1 auto;min-height:44px;padding:6px 12px;border-radius:10px;border:0;background:transparent;font:inherit;font-size:14.5px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap}
+.dev button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(15,23,42,.12)}
+.note{border-radius:12px;padding:11px 14px;margin:0 0 18px;font-size:15px}
+.note.warn{background:#FFF7ED;border:1px solid #FED7AA;color:#7C2D12}.note.info{background:var(--soft);border:1px solid #DBE5FF;color:#1E3A8A}
 ol.steps{list-style:none;counter-reset:s;margin:0;padding:0}
-ol.steps>li{counter-increment:s;position:relative;padding:0 0 16px 46px}
-ol.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--grad);color:#fff;font-weight:700;display:grid;place-items:center;font-size:15px}
-ol.steps>li b.t{display:block;font-size:16.5px;margin:3px 0 2px}
-ol.steps p{margin:4px 0;color:var(--muted)}
-ol.steps p a{color:var(--accent);font-weight:600}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;margin:6px 0 2px;border-radius:12px;background:var(--accent);color:#fff;font-weight:700;text-decoration:none;font-size:16px}
-.btn.alt{background:#fff;color:var(--accent);border:1.5px solid var(--accent)}
-.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #93C5FD;outline-offset:2px}
-details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:6px 0 16px}
-summary{cursor:pointer;font-weight:700;min-height:28px}
-details p,details li{color:var(--muted);font-size:15px}
-footer{max-width:640px;margin:0 auto;padding:6px 20px 40px;color:var(--muted);font-size:13px}
-footer a{color:var(--accent)}
-kbd{font:inherit;font-weight:700;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:0 6px}
+ol.steps>li{counter-increment:s;position:relative;padding:0 0 20px 48px}
+ol.steps>li:not(:last-child)::after{content:"";position:absolute;left:15px;top:38px;bottom:6px;width:2px;background:var(--line)}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:grid;place-items:center;font-size:15px}
+ol.steps>li b.t{display:block;font-size:17px;margin:4px 0 2px}
+ol.steps p{margin:4px 0 8px;color:var(--ink2)}ol.steps p a{font-weight:600}
+ol.steps .btn{margin:4px 0}
+ol.steps .btn:not(.alt){background:var(--blue);color:#fff}
+ol.steps .btn.alt{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue)}
+.pics{display:inline-block;padding:6px 0;margin-top:0;font-size:14.5px;font-weight:650;text-decoration:none}.pics:hover{text-decoration:underline}
+.after{font-size:15px;color:var(--muted);margin:6px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+kbd{font:inherit;font-weight:700;background:#F1F5F9;border:1px solid var(--line);border-radius:6px;padding:0 6px}
+.aside p{color:var(--ink2);margin:0 0 14px}
+.aside ul{margin:0 0 20px;padding:0;list-style:none}.aside li{padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink2);font-size:15px}.aside li b{color:var(--ink)}
+/* final call */
+.cta{background:var(--cta-bg);color:#fff;border-radius:24px;padding:48px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.cta h2{margin:0 0 6px;color:#fff}.cta p{margin:0;color:rgba(255,255,255,.8);font-size:17px}
+.cta .btn.sec{--sec-bg:rgba(255,255,255,.1);--sec-ink:#fff;--sec-line:rgba(255,255,255,.4);--sec-hover:rgba(255,255,255,.18)}
+.cta .btn.pri{background:#fff;color:var(--navy)}
+footer{border-top:1px solid var(--line);margin-top:72px;padding:40px 0 calc(40px + env(safe-area-inset-bottom));color:var(--muted);font-size:14.5px}
+footer .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:28px}
+footer h4{color:var(--ink);font-size:14px;margin:0 0 6px}footer ul{list-style:none;margin:0;padding:0}footer li{margin:0}footer li a{display:inline-block;padding:7px 0;min-height:36px}
+footer a{color:var(--ink2);text-decoration:none}footer a:hover{color:var(--blue);text-decoration:underline}
+footer .fine{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-size:13px}
+.logo.f{--logo-ink:var(--ink);--logo-er:var(--blue2);font-size:20px;margin-bottom:10px}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+@media (max-width:900px){
+  .nav nav{display:none}.nav .btn{margin-left:auto}
+  .hero .wrap{grid-template-columns:1fr;gap:28px;padding-top:36px}
+  .shot{margin-bottom:-150px;width:min(280px,76vw)}.chip.c1{left:-40px}.chip.c2{right:-34px}
+  section.s{padding:56px 0 48px}section.s.tight{padding-top:48px}
+  .toinst{display:inline-block}.card{padding:20px}
+  .grid3,.priv{grid-template-columns:1fr;gap:14px}.inst{grid-template-columns:1fr;gap:24px}.inst .panel{order:-1;padding:20px}   /* the steps first on a phone: SMARTER links straight to #install */
+  .cta{padding:30px 24px}footer .cols{grid-template-columns:1fr 1fr}
+  .film{margin-left:0}
+}
+@media (max-width:420px){.acts .btn{flex:1 1 100%}.chip{display:none}.trust{font-size:13.5px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+/* look A: calm and light */
+body.a{--nav-bg:rgba(255,255,255,.86);--nav-ink:var(--ink);--nav-line:var(--line);--nav-hover:#F1F5F9;--logo-ink:var(--ink);--logo-er:var(--blue2);
+  --hero-bg:radial-gradient(1200px 520px at 75% 0%,#E3ECFF 0%,rgba(227,236,255,0) 60%),linear-gradient(180deg,#F7F9FF 0%,#fff 100%);--hero-ink:var(--ink);--hero-ink2:var(--ink2);--h1-em:var(--blue);
+  --eyebrow:#1E3A8A;--eyebrow-bg:#E8EFFF;--sec-bg:#fff;--sec-ink:var(--ink);--sec-line:#CBD5E1;--sec-hover:#F8FAFC;--play-bg:#fff;--tick:var(--green);
+  --glow:radial-gradient(closest-side,rgba(37,99,235,.18),transparent);--cta-bg:linear-gradient(135deg,#0B1B46,#1E40AF)}
 </style>
 </head>
-<body>
+<body class="a">
 <div class="edge" aria-hidden="true"></div>
-<header><div class="in">
-  <div class="brand"><span class="logo" aria-label="SMARTER"><b>SM</b>ART<i>ER</i></span><a class="gtop" href="guide/">Picture guide ›</a></div>
-  <p class="tag">Your group’s ward list on everyone’s phone, and your SMART logbook filled in for you.</p>
-  <div class="hero-acts">
-    <a class="btn hero-main" id="openApp" data-app href="https://script.google.com/a/macros/g.swu.ac.th/s/AKfycbx3AMRU5XB-tA5l2PNQ1eVAh3FXWvOUlykEyWJqIs45RuYulB54qFWEUgsBaQ2I_kjl/exec">Open SMARTER</a>
-    <a class="btn hero-ghost" href="try/">Try it</a>
-    <a class="btn hero-ghost" href="film/">Watch the film</a>
-  </div>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="./" aria-label="SMARTER home"><b>SM</b>ART<i>ER</i></a>
+  <nav aria-label="Main">
+    <a href="#how">How it works</a><a href="#install">Install</a><a href="guide/">Guide</a><a href="try/">Try it</a>
+  </nav>
+  <a class="btn pri sm" data-app href="https://script.google.com/a/macros/g.swu.ac.th/s/AKfycbx3AMRU5XB-tA5l2PNQ1eVAh3FXWvOUlykEyWJqIs45RuYulB54qFWEUgsBaQ2I_kjl/exec">Open SMARTER</a>
 </div></header>
-<main>
-  <div class="note warn" id="inapp" hidden></div>
-  <div class="sec-h"><h1>Install SMART autofill</h1><span class="ver" id="ver">Latest version</span></div>
-  <div class="dev" role="group" aria-label="Your device">
-    <button type="button" data-dev="ios">iPhone / iPad</button>
-    <button type="button" data-dev="firefox">Firefox</button>
-    <button type="button" data-dev="chrome">Chrome / Edge</button>
-    <button type="button" data-dev="mac">Safari on Mac</button>
-    <button type="button" data-dev="android">Android</button>
+<section class="hero"><div class="glow" aria-hidden="true"></div><div class="wrap">
+  <div>
+    <p class="eyebrow"><span class="dot"></span>Free for medical students on SMART</p>
+    <h1>Write each case once. <em>SMARTER fills in SMART.</em></h1>
+    <p class="lead">Your group keeps the ward list together on every phone. When you’re ready, one tap sends your cases to the SMART logbook. You check each one and save it.</p>
+    <div class="acts">
+      <a class="btn pri" id="openApp" data-app href="https://script.google.com/a/macros/g.swu.ac.th/s/AKfycbx3AMRU5XB-tA5l2PNQ1eVAh3FXWvOUlykEyWJqIs45RuYulB54qFWEUgsBaQ2I_kjl/exec">Open SMARTER</a>
+      <a class="btn sec" href="try/">Try it with made-up patients</a>
+      <a class="film" href="film/"><span class="pl" aria-hidden="true"></span><span>Watch the 1-minute film</span></a>
+      <a class="toinst" href="#install">Install the autofill ↓</a>
+    </div>
+    <ul class="trust"><li>Free</li><li>Your own Google account</li><li>No patient names in SMART</li></ul>
   </div>
-  <div class="note info" id="devnote"></div>
-  <ol class="steps" id="steps"></ol>
-  <p class="after" id="quicktxt"></p>
-  <details id="old">
-    <summary>Had SMART autofill 2.x or earlier? Remove it first</summary>
-    <p>Versions numbered 1.x–2.x can’t update themselves to the current numbering. Delete <i>SMART Logbook Autofill</i>, then follow the steps above.</p>
+  <div class="shot">
+    <div class="phone"><img src="img/board.jpg" alt="SMARTER on a phone: Ward 8/1 with four made-up patients, their diagnoses with ICD-10 codes, day counts, and a Log all button" width="390" height="780"></div>
+    <div class="chip c1"><span class="ic">✓</span><span>3 ready for SMART<small>one tap: Log all</small></span></div>
+    <div class="chip c2"><span class="ic">⟳</span><span>Your group sees it<small>on every phone</small></span></div>
+  </div>
+</div></section>
+
+<section class="s" id="how"><div class="wrap">
+  <p class="kick">How it works</p>
+  <h2>From the ward round to your logbook</h2>
+  <p class="sub">No double typing at the end of the rotation: the list you already keep becomes your SMART entries.</p>
+  <div class="grid3">
+    <div class="card"><div class="n">1</div><h3>Keep the ward list together</h3><p>Add a patient once and your whole group sees it: bed, diagnosis with ICD-10, day count, and who’s looking after whom.</p></div>
+    <div class="card"><div class="n">2</div><h3>Log to SMART in one tap</h3><p>SMARTER opens SMART, and the SMART autofill types each case in. You check it and press <b>บันทึก</b>, case by case.</p></div>
+    <div class="card"><div class="n">3</div><h3>Your logbook, for the year</h3><p>Every case you log also goes into your own <b>My logbook</b> sheet in your Google Drive, ready for portfolios and exams.</p></div>
+  </div>
+</div></section>
+
+<section class="s tight band" id="privacy"><div class="wrap">
+  <p class="kick">Privacy</p>
+  <h2>Built for patient data from day one</h2>
+  <p class="sub">SMARTER runs on your university Google account. The author never sees your patients.</p>
+  <div class="priv">
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h3>Stays with your group</h3><p>Patients live in a Google Sheet in your organiser’s Drive, shared only with your group. Access ends when the rotation does.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><path d="M4 20 20 4"/></svg></div><h3>No names to SMART</h3><p>A short case label on the ward and no names for OPD. What goes into SMART is what SMART asks for, and you check every case.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Nothing sent to the author</h3><p>The autofill runs only in your own browser, on SMART and your SMARTER page. Usage is counted, never who.</p></div>
+  </div>
+  <a class="more" href="https://github.com/sproutprincepsgit/smarter-autofill/blob/main/PRIVACY.md">Read the privacy notice ›</a>
+</div></section>
+
+<section class="s tight" id="install"><div class="wrap inst">
+  <div class="aside">
+    <p class="kick">Install</p>
+    <h2>Add the SMART autofill</h2>
+    <p>The small helper that fills SMART for you. Set it up once on each phone or computer you log from: it takes about two minutes.</p>
     <ul>
-      <li><b>iPhone / iPad / Mac Safari:</b> tap <kbd>☰</kbd> (or <kbd>ᴀA</kbd>) by the address bar → <b>Userscripts</b> → <b>Open Extension Page</b> → delete it.</li>
-      <li><b>Violentmonkey / Tampermonkey:</b> open the extension’s Dashboard → <i>SMART Logbook Autofill</i> → 🗑.</li>
+      <li><b>Phone:</b> iPhone and iPad use Safari with the free Userscripts app.</li>
+      <li><b>Laptop:</b> Firefox with Violentmonkey is the most reliable.</li>
+      <li><b>Updates:</b> SMARTER tells you when there’s a new version.</li>
     </ul>
-  </details>
-</main>
-<footer>
-  Runs only in your own browser, on <b>smart.med.swu.ac.th</b> and your SMARTER page. Nothing is sent to the author.
-  <a href="guide/">How SMARTER works</a> · <a href="try/">Try it</a> · <a href="film/">Watch the film</a> ·
-  <a href="https://github.com/sproutprincepsgit/smarter-autofill/blob/main/PRIVACY.md">Privacy</a> ·
-  <a href="https://github.com/sproutprincepsgit/smarter-autofill/blob/main/LICENSE">Licence</a> ·
-  <a href="https://github.com/sproutprincepsgit/smarter-autofill/blob/main/TERMS.md">Terms</a> ·
-  <a href="mailto:smarter.app.th@gmail.com">smarter.app.th@gmail.com</a>
-</footer>
+    <a class="pics" href="guide/#af-install">Step by step with pictures ›</a>
+  </div>
+  <div class="panel">
+    <div class="note warn" id="inapp" hidden></div>
+    <h3 style="margin:0 0 14px;font-size:19px">Your device <span class="ver" id="ver">Latest version</span></h3>
+    <div class="dev" role="group" aria-label="Your device">
+      <button type="button" data-dev="ios">iPhone / iPad</button>
+      <button type="button" data-dev="firefox">Firefox</button>
+      <button type="button" data-dev="chrome">Chrome / Edge</button>
+      <button type="button" data-dev="mac">Safari on Mac</button>
+      <button type="button" data-dev="android">Android</button>
+    </div>
+    <div class="note info" id="devnote"></div>
+    <ol class="steps" id="steps"></ol>
+    <p class="after" id="quicktxt"></p>
+  </div>
+</div></section>
+
+<section class="s tight"><div class="wrap">
+  <div class="cta">
+    <div><h2>Ready for your next rotation?</h2><p>Start a group in a minute, or join the one your friends made.</p></div>
+    <div class="acts"><a class="btn pri" data-app href="https://script.google.com/a/macros/g.swu.ac.th/s/AKfycbx3AMRU5XB-tA5l2PNQ1eVAh3FXWvOUlykEyWJqIs45RuYulB54qFWEUgsBaQ2I_kjl/exec">Open SMARTER</a><a class="btn sec" href="guide/">Read the guide</a></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div><a class="logo f" href="./" aria-label="SMARTER home"><b>SM</b>ART<i>ER</i></a><p style="margin:0;max-width:24em">Your group’s ward list on everyone’s phone, and your SMART logbook filled in for you. Made by a medical student.</p></div>
+    <div><h4>SMARTER</h4><ul><li><a data-app href="https://script.google.com/a/macros/g.swu.ac.th/s/AKfycbx3AMRU5XB-tA5l2PNQ1eVAh3FXWvOUlykEyWJqIs45RuYulB54qFWEUgsBaQ2I_kjl/exec">Open SMARTER</a></li><li><a href="try/">Try it</a></li><li><a href="film/">The film</a></li><li><a href="guide/">Guide</a></li></ul></div>
+    <div><h4>Autofill</h4><ul><li><a href="#install">Install</a></li><li><a href="guide/#af-install">With pictures</a></li><li><a href="https://smart.med.swu.ac.th/" target="_blank" rel="noopener">SMART</a></li></ul></div>
+    <div><h4>About</h4><ul><li><a href="https://github.com/sproutprincepsgit/smarter-autofill/blob/main/PRIVACY.md">Privacy</a></li><li><a href="https://github.com/sproutprincepsgit/smarter-autofill/blob/main/TERMS.md">Terms</a></li><li><a href="https://github.com/sproutprincepsgit/smarter-autofill/blob/main/LICENSE">Licence</a></li><li><a href="mailto:smarter.app.th@gmail.com">Contact</a></li></ul></div>
+  </div>
+  <p class="fine">© 2026 sproutprincepsgit. The autofill runs only in your own browser, on smart.med.swu.ac.th and your SMARTER page.</p>
+</div></footer>
 <script src="app-link.js"></script>
 <script>
 (function(){
@@ -165,7 +293,6 @@ kbd{font:inherit;font-weight:700;background:var(--soft);border:1px solid var(--l
   var app=inApp();
   if(app){var n=document.getElementById('inapp');n.hidden=false;
     n.innerHTML='<b>You’re in '+app+'’s browser.</b> It can’t install the autofill. Tap '+(detect()==='ios'?'the share or ⋯ button → <b>Open in Safari</b>':'⋮ → <b>Open in browser</b>')+', then follow the steps there.'}
-  if(/[?&]old=1/.test(location.search))document.getElementById('old').open=true;
   show(detect());
   /* Show the version on offer: read it from the file's header (same site) */
   try{fetch(FILE,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/@version\s+([0-9.]+)/.exec(t||'');if(m)document.getElementById('ver').textContent='Version '+m[1]}).catch(function(){})}catch(e){}
