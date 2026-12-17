@@ -18,17 +18,17 @@ footer{height:74px;gap:14px}footer span{color:#d0dbf0;font-size:14px;font-varian
 
 <button id="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button></footer></main>
 <details><summary>Read the film and demo notes</summary>
-<p><b>Morning rounds, 06:42.</b> The group chat says bed 09 is empty. A new message comes in. “New admit in 09.” “I’ll take 09.” By evening rounds there are several versions of the list. Has anyone seen bed 09?</p>
-<p><b>One list for the whole team.</b> In SMARTER, the group adds bed 09. Ton and Mai share the case. The ward note says Mai will follow up. Ton taps Watch to flag it for the group.</p>
+<p><b>Morning rounds, 06:42.</b> The group chat says bed 09 is empty. A new message comes in. “09 just came in.” “I’ll see 09.” By evening rounds there are several versions of the list. Has anyone seen bed 09?</p>
+<p><b>One list for the whole team.</b> In SMARTER, the group adds bed 09. Ton and Mai share the case. The ward note says Mai will follow up. Ton taps Watch. The team can find bed 09 again under Watch.</p>
 <p><b>And then there’s SMART.</b> Every case needs a logbook entry. Same rotation, same dates. “I’ll do it later.” In this example, 32 cases have piled up by the last day.</p>
 <p><b>Back to bed 09.</b> Choose the diagnosis and review the suggested ICD-10 code, group, category and complexity. Change any that don’t fit. Once SMART autofill is installed and you’re signed in to SMART, tap Log all for the three ready ward cases. Check the list and confirm the save. The same HN, diagnosis and code appear in SMART. All three saved.</p>
 <p><b>19:04.</b> Mai asks, “Dinner?” “On my way.”</p>
 <p>Better rounds. Easier logbooks. <a href="../../try/index.html">Try SMARTER with sample cases</a>.</p>
-<p>SMARTER 0.6.7. All cases, chat messages and students are fictional. The film animates captures of SMARTER and its autofill using a local practice form. The sequence is condensed. SMART requires a separate sign-in. Try it stops before SMART.</p>
+<p>SMARTER 0.6.7. Cases and chat messages are fictional. The sign-in screen and Thai logbook menu come from real iPhone captures of SMART. The ward and autofill use SMARTER with fictional data. The field-filling sequence uses a local practice form. The sequence is condensed. SMART requires a separate sign-in. Try it stops before SMART.</p>
 </details>
 
 <script>
-/* Bed 09 • 17 Dec 2026 • first local website cut, SMARTER 0.6.7. Fictional cases. */
+/* Bed 09 • 17 Dec 2026 • second cut • real SMART iPhone pages, Watch and diagnosis search, SMARTER 0.6.7. Fictional cases. */
 const canvas=document.querySelector('canvas'),c=canvas.getContext('2d',{alpha:false}),D=70;
 let W,H,X,Y,P,pix,images={},t,quiet=false;
 const ink='#0b152a',blue='#194ed9',navy='#071128',white='#fff',ice='#eaf1ff',silver='#b7c9ea',coral='#ff805f',mint='#94f4c9';
@@ -87,15 +87,17 @@ function poster(){
  else{tag(1094,425,1.22,-.105,.65);titleBrand(416,380,95,true);text('Bed 09',416,495,48,silver,500)}
 }
 function listCard(x,y,a,what='Empty',name='Mai',rotation=0,z=1){
- opacity(a,()=>at(x,y+55*(1-a),z,rotation,()=>{
-  shade(24,10,'#12366c1c',()=>box(-283,-161,566,322,37,white));
-  circle(-222,-105,29,name==='Mai'?'#635ceb':'#2b8595');text(name[0],-222,-104,28,white);
-  text(name,-177,-105,28,'#637188',560,'left',-.02);
-  text('Ward 8/1',245,-105,27,'#577290',550,'right',-.02);
-  for(let j=0;j<3;j++){
-   let yy=-32+j*66;box(-244,yy-34,488,1,0,'#e9edf4');text(['03','07','09'][j],-237,yy,37,ink,700,'left');
-   text(['Seen','Labs pending',what][j],-131,yy,36,j===2?blue:ink,j===2?670:450,'left',-.03,374)
+ opacity(a,()=>at(x,y+48*(1-a),z,rotation,()=>{
+  let right=name==='Ton',color=right?'#99ec85':'#fff';
+  shade(20,7,'#12366c1f',()=>box(-259,-179,518,358,[right?36:4,right?4:36,36,36],color));
+  if(!right){circle(-302,-148,30,'#625cbe');text('M',-302,-147,27,white)}
+  let m=what==='Empty';
+  text('Ward 8/1',-220,-131,35,ink,640,'left');
+  for(let [n,v] of ['03   seen','07   waiting for labs',m?'09   empty':'09   new admit – Ton','11    for discharge','12    seen'].entries()){
+   let yy=-74+n*49;
+   text(v,-220,yy,33,ink,440,'left',-.01,455);
   }
+  text(t<5?'06:41':right?'17:35':'17:32',right?-280:277,146,21,'#28486e',470,right?'right':'left');
  }))
 }
 function msg(x,y,a,s,right=false,sz=37){
@@ -110,11 +112,11 @@ function chat(){
  bg('chat');const a=inAt(0,.6),v=e(t,4.82,5.35);
  if(t<5.4){
  opacity(1-v,()=>at(X,Y-200*v,P?1.17:1,0,()=>{
-   let yp=P?-370:-307;
+   let yp=P?-370:-325;
    small('06:42    /    MORNING ROUNDS',0,yp,'#284978',24);
    opacity(1-e(t,3.8,4.4),()=>text('Fictional cases',0,yp+(P?781:684),22,'#354d78',510,'center',.01));
-   listCard(-44,yp+222,a);msg(-325,yp+455,inAt(1.88,.42),'New admit in 09.');msg(330,yp+562,inAt(3.08,.42),'I’ll take 09.',true);
-   opacity(inAt(3.64,.4),()=>text('Read 5',160,yp+628,23,'#3c5880',500))
+   listCard(-5,yp+226,a);msg(-263,yp+470,inAt(1.88,.42),'09 just came in');msg(306,yp+571,inAt(3.08,.42),'I’ll see 09',true);
+   opacity(inAt(3.64,.4),()=>text('Read 5',141,yp+634,23,'#3c5880',500))
  }))
  }
  if(t>=4.83){
@@ -129,7 +131,7 @@ function chat(){
  });
  let q=inAt(4.96,.34)*(1-e(t,6.76,7.09));opacity(q,()=>{box(X-266,P?151:34,532,66,33,'#0a2345');small('17:36    /    EVENING ROUNDS',X,P?184:67,white,22)})
  })
- opacity(e(t,7.28,7.78),()=>{fill('#060e24ed');words(['Has anyone','seen bed 09?'],X,Y,P?102:115,7.44,[white,'#94baff'])})
+ opacity(e(t,7.28,7.78),()=>{fill('#060e24ed');words(['Wait. Who’s','seeing 09?'],X,Y,P?102:115,7.44,[white,'#94baff'])})
  }
 }
 function device(id,cx,cy,w,rotation=0,details={}){
@@ -153,14 +155,14 @@ function intro(){
  if(q<1)opacity(1-q,()=>{tag(X,P?Y-40:Y,mix(3.3,P?1.21:1.38,a)*(1-.41*q),-.088+.06*a,step(t,10.3,12.22))});
  if(q>0)opacity(q,()=>{
  let y=P?1194:691;
- device(t>15.15?'admit':'ward',P?X:1140,y+390*(1-q)-42*e(t,13,16.7),P?622:533,.06*(1-q),{fn:()=>{if(t<15.15){box(0,586,390,137,0,'#f8f9fb')}if(t>15.15){let z=inAt(15.15,.44);box(0,425,390,90,0,'#f8f9fb');opacity(z,()=>screen('admit',0,425+12*(1-z),390,90,0,425,390,90));opacity(1-e(t,15.65,16.65),()=>box(2,425,386,87,8,'#165dff09','#286aff',2))}}});
+ device(t>15.15?'admit':'ward',P?X:1140,y+390*(1-q)-42*e(t,13,16.7),P?622:533,.06*(1-q),{fn:()=>{if(t>15.15){let z=inAt(15.15,.44);box(0,425,390,90,0,'#f8f9fb');opacity(z,()=>screen('admit',0,425+12*(1-z),390,90,0,425,390,90));opacity(1-e(t,15.65,16.65),()=>box(2,425,386,87,8,'#165dff09','#286aff',2))}}});
  let focus=e(t,15.87,16.48);
  if(focus>0){
   let fy=P?1250:750,fx=P?X:1117;
   opacity(focus,()=>{shade(46,19,'#09205855',()=>box(fx-(P?409:398),fy-96,P?818:796,192,32,white));crop('admit',fx,fy,P?802:778,0,426,390,85,24)})
  }
  if(t<15) {small('INTRODUCING',P?X:425,P?194:347,blue,24);titleBrand(P?X:425,P?308:463,P?108:112)}
- else {words(['One list for','the whole team.'],P?X:413,P?252:432,P?82:85,14.95,[ink,blue], 'center',P?810:733)}
+ else {words(['One ward list.','Shared by all.'],P?X:413,P?252:432,P?82:85,14.95,[ink,blue], 'center',P?810:733)}
  })
 }
 function closeUp(id,x,y,w,top,bottom,opt={}){
@@ -170,31 +172,45 @@ function closeUp(id,x,y,w,top,bottom,opt={}){
  })
 }
 function notes(){
- let r=e(t,19.94,20.45),a=inAt(17.5,.6);
  bg('deep');
- let xx=P?X:1085,yy=P?930:452;
- let w=(P?726:558)+20*e(t,17.5,22);
- let watched=t>=21.9;
- closeUp(watched?'watched':'detail',xx,yy+80*(1-a),w,337,838,{fn:()=>{flash(199,795,21.67,.68);if(t>22.26)opacity(inAt(22.26,.45),()=>box(25,645,340,61,11,null,'#f26942',2.2))}});
- let col=watched?coral:'#94b7ff';
- opacity(a,()=>{if(t<20)words(['Bed 09.','New admission.'],P?X:396,P?259:437,P?88:80,17.52,[white,col],'center',P?825:694);
- else words(['Leave a note.','Tap Watch.'],P?X:396,P?259:437,P?87:86,19.97,[white,col],'center',P?820:696)});
- if(t>22.56)opacity(inAt(22.56),()=>text('Flagged for your group.',P?X:396,P?1486:605,P?37:34,silver,500))
+ let xx=P?X:1092,yy=P?932:450,w=(P?715:556)+20*e(t,17.5,20.4),left=P?X:396,yt=P?259:435;
+ if(t<21.39){
+  closeUp(t>=20.58?'watched':'detail',xx,yy+70*(1-inAt(17.48)),w,337,838,{fn:()=>{
+    opacity(inAt(17.97,.42)*(1-e(t,19.6,20.15)),()=>box(25,645,340,61,11,null,'#ef6e47',2));flash(199,795,20.22,.66)
+  }});
+  if(t<19.6)words(['“Mai to','follow up.”'],left,yt,P?89:86,17.49,[white,'#a9caff']);
+  else words(['Flag it','for the team.'],left,yt,P?84:77,19.58,[white,coral]);
+ }else{
+  let q=inAt(21.36,.44);
+  closeUp(t<22.57?'watch':'flag',xx,yy+45*(1-q),P?743:587,0,t<22.57?525:410,{fn:()=>{
+    flash(250,82,22.19,.69);
+    if(t>22.65)opacity(inAt(22.65,.4),()=>box(5,235,380,88,10,null,'#245cf2',1.9))
+  }});
+  words(['Tap Watch.','There’s 09.'],left,yt,P?88:82,21.4,[white,'#a7c6ff'],'center',W*.84,1.05)
+ }
+}
+function actual(id,x,y,w,from,to,fn){
+ let dh=(to-from)*w/390;
+ at(x,y,w/390,0,()=>{
+  const h=to-from;
+  shade(41,22,'#1428493b',()=>box(-199,-h/2-4,398,h+8,28,white));
+  wrap(()=>{box(-195,-h/2,390,h,24);c.clip();screen(id,-195,-h/2,390,h,0,from,390,h);at(-195,-h/2-from,1,0,fn||(()=>{}))})
+ })
 }
 function later(){
- if(t<27.5){bg('deep');words(['And then','there’s SMART.'],X,Y,P?96:112,25,[silver,white]);return}
  if(t<30){
- bg('day');let n=t<28.75?0:1;
- let a=(t-27.5)/2.5;
- for(let j=-3;j<=3;j++){
-  let x=X+(j+1-2*a)*(P?575:665),y=Y+130+Math.sin(j*1.7+a)*45;
-  at(x,y,.93+.09*a,-.063,()=>{
-  shade(45,17,'#18365d25',()=>box(-293,-245,586,490,26,'white'));
-  crop('blank',0,1,524,3,259,325,306,0)
-  })
- }
- box(0,0,W,P?470:244,0,grad(0,0,0,P?470:244,'#f5f8ff','#f5f8ff','#f5f8ff00'));
- words([n?'Same dates.':'Same rotation.'],X,P?335:130,P?95:100,n?28.68:27.4,[ink]);return
+  bg('deep');let xx=P?X:1108,yy=P?935:450,a=inAt(25,.57);
+  if(t<27.52){
+   actual('login',xx,yy+(1-a)*96,(P?704:510)+14*e(t,25,27.5),42,586);
+   words(['Rounds done.','And SMART?'],P?X:402,P?236:423,P?90:84,25,[white,'#b8d4ff'],'center',P?800:705,.64);
+  }else{
+   let q=e(t,27.54,29.76);
+   actual('portal',xx,yy, P?730:545,43,602,()=>{
+    opacity(e(t,27.71,28.12),()=>box(24,177,198,38,8,'#fcb63815','#ef833b',1.6));flash(160,196,28.56,.55)
+   });
+   words(['Rotation dates.','Again.'],P?X:403,P?251:430,P?84:82,27.5,[white,'#bad3ff'],'center',P?820:680,.55)
+  }
+  return
  }
  bg('deep');let rate=e(t,30,34.32),num=1+Math.floor(31*rate+.002),day=1+Math.floor(27*rate);
  halo(X,Y,640,'#ff744822');
@@ -214,8 +230,9 @@ function later(){
 }
 
 function again(){
- bg('deep');let a=inAt(35,.72);tag(X,P?610:365,(P?.95:.85)*(.55+.45*a),-.18*(1-a)-.04,step(t,35,36.8));
- words(['Back to bed 09.'],X,P?1030:675,P?86:89,35.42,[white])
+ bg('deep');let a=inAt(35,.57);let w=P?785:774;
+ actual('watched',X,Y+84+59*(1-a),w,646,769,()=>flash(188,741,37.06,.56));
+ words(['Back to bed 09.'],X,Y-172,P?83:94,35,[white])
 }
 function dx(){
  let picked=t>=40.83;bg('day');
@@ -223,10 +240,8 @@ function dx(){
  let a=inAt(37.5,.63);
  let pan=e(t,42.93,43.6),top=pan*205,bottom=picked?472:475;
  w+=pan*(P?22:76);
- closeUp(picked?'picked':'dx',xx+100*(1-a),yy,w,top,bottom,{fn:()=>{
+ closeUp(picked?'picked':t<38.14?'emptydx':t<38.81?'pre':'dx',xx+100*(1-a),yy,w,top,bottom,{fn:()=>{
  if(!picked){
- let typed=[38.1,38.25,38.37,38.54,38.72,38.87].filter(x=>t>x).length;
- if(typed<6){box(45,163,202,31,1,'white');text('pre-ecl'.slice(0,typed),45,178,17,ink,430,'left',-.02);box(46+[0,10,15,24,30,39,47][typed],167,1.6,20,0,blue);box(20,205,352,246,6,'white')}
  if(t>39.26)opacity(inAt(39.26,.32),()=>box(30,292,330,43,8,'#164ffb0d',blue,1.6));
  flash(197,315,40.42,.71)
  }else{
@@ -243,22 +258,32 @@ function dx(){
 function log(){
  bg('cobalt');let a=inAt(46.25),tap=t>=49.57;
  let w=P?716:580,xx=P?X:1100, yy=P?914:450;
- closeUp('ready',xx,yy+74*(1-a),w,0,520,{fn:()=>{opacity(.98*inAt(47.8,.5),()=>box(176,118,203,46,14,null,'#ff7d55',2.5));flash(275,141,49.49,.83)}});
- words(['Three ready.','Log all.'],P?X:405,P?255:425,P?96:95,46.24,[white,'#c1e6ff'],'center',P?815:734,.98);
- opacity(inAt(47.88),()=>text('With SMART autofill installed',P?X:405,P?1477:612,P?34:31,white,500))
+ closeUp('ready',xx,yy+74*(1-a),w,0,520,{fn:()=>{opacity(.98*inAt(47.8,.5),()=>box(176,118,203,46,14,null,'#ff7d55',2.5));flash(275,141,48.89,.83)}});
+ words(['Three ready.','Log all.'],P?X:405,P?255:425,P?96:95,46.24,[white,'#c1e6ff'],'center',P?815:734,.68);
+ opacity(inAt(47.14),()=>text('With SMART autofill installed',P?X:405,P?1477:612,P?34:31,white,500))
 }
 function review(){
- bg('day');let a=inAt(50,.55),xx=P?X:1087, yy=P?940:450,w=P?729:590;
- closeUp(t>51.34?'check':'list',xx,yy+132*(1-a),w,354,836,{fn:()=>{
- if(t>51.5)opacity(inAt(51.5,.5)*(1-e(t,53.61,54)),()=>box(14,751,361,73,13,null,blue,2));
+ bg('day');let a=inAt(49.31,.48),xx=P?X:1087, yy=P?940:450,w=P?729:590;
+ if(t<51.5){
+   actual('portal',xx,yy+(1-a)*98,P?751:640,43,473,()=>{
+     flash(115,197,50.52,.59);
+     opacity(inAt(49.76,.28),()=>box(24,177,198,38,8,null,'#db7b3b',1.6))
+   });
+   words(['Open SMART.'],P?X:382,P?255:412,P?89:80,49.31,[ink],'center',P?831:690);
+   opacity(inAt(49.82),()=>text('Sign in with your own account.',P?X:382,P?1405:520,P?38:34,'#35486d',500));
+   return
+ }
+ a=inAt(51.44,.42);
+ closeUp(t>52.34?'check':'list',xx,yy+132*(1-a),w,354,836,{fn:()=>{
+ if(t>52.36)opacity(inAt(52.36,.33)*(1-e(t,53.61,54)),()=>box(14,751,361,73,13,null,blue,2));
  flash(105,501,54.36,.78)
  }});
- words(['Your own','SMART logbook.'],P?X:389,P?247:411,P?84:76,50,[ink,blue],'center',P?820:712);
- let lift=e(t,51.81,52.27)*(1-e(t,53.66,54.11));if(lift>0){
+ words(['Your own','SMART logbook.'],P?X:389,P?247:411,P?84:76,51.48,[ink,blue],'center',P?820:712);
+ let lift=e(t,52.42,52.78)*(1-e(t,53.66,54.11));if(lift>0){
  let xx=P?X:1087,yy=P?1302:746;
  opacity(lift,()=>{shade(37,16,'#1530633d',()=>box(xx-389,yy-88,778,176,27,white));crop('check',xx,yy,765,13,751,363,75,23)})
  }
- opacity(inAt(51),()=>text('Check the list. Confirm to save.',P?X:389,P?1469:581,P?36:34,'#33466a',500));
+ opacity(inAt(51.86),()=>text('Check the list. Confirm to save.',P?X:389,P?1469:581,P?36:34,'#33466a',500));
 }
 function proof(){
  bg('deep');let i=t<55.64?0:t<56.27?1:2;
@@ -282,7 +307,7 @@ function proof(){
  }
  })
  });
- text('Practice SMART form  ·  Sequence condensed',X,P?1240:825,P?29:25,'#c3d2ed',480,'center',-.018,W*.92)
+ text('Practice form  ·  Playback condensed',X,P?1240:825,P?29:25,'#c3d2ed',480,'center',-.018,W*.92)
 }
 function result(){
  bg('day');let a=inAt(60,.6);
@@ -302,7 +327,7 @@ function end(){
 }
 function frame(now){
  t=Math.min(70,Math.max(0,now));c.setTransform(pix,0,0,pix,0,0);
- if(t<10)chat();else if(t<17.5)intro();else if(t<25)notes();else if(t<35)later();else if(t<37.5)again();else if(t<46.25)dx();else if(t<50)log();else if(t<55)review();else if(t<60)proof();else if(t<62.5)result();else if(t<65)dinner();else end();
+ if(t<10)chat();else if(t<17.5)intro();else if(t<25)notes();else if(t<35)later();else if(t<37.5)again();else if(t<46.25)dx();else if(t<49.31)log();else if(t<55)review();else if(t<60)proof();else if(t<62.5)result();else if(t<65)dinner();else end();
 }
 
 
@@ -310,7 +335,7 @@ const $=id=>document.getElementById(id),stage=$('stage'),start=$('start'),play=$
 const icon=path=>'<svg viewBox="0 0 24 24">'+path+'</svg>',tri=icon('<path fill="currentColor" d="M6 4l13 8-13 8z"/>'),pause=icon('<path stroke-width="4" d="M8 5v14m8-14v14"/>');
 let active=false,opening=true,ready=false,position=0,base=0,raf=0,was=false,drag=false,last=-1;
 const still=matchMedia('(prefers-reduced-motion: reduce)');
-const scenes=[[0,1.42],[1.89,2.84],[3.09,4.52],[5,6.94],[7.5,9.4],[10,11.68],[12.5,14.1],[15,17.1],[17.5,19.3],[20,21.45],[21.9,24],[25,26.7],[27.5,28.25],[28.75,29.74],[30,30.66],[32,32.63],[34,34.72],[35,36.85],[37.5,39.96],[40.8,42.4],[43,45.7],[46.25,49.25],[50,51.24],[51.5,53],[54.1,54.3],[55,55.4],[55.64,56.1],[56.27,57.16],[57.6,59.5],[60,61.75],[62.5,63.21],[63.65,64.88],[65,68]];
+const scenes=[[0,1.42],[1.89,2.84],[3.09,4.52],[5,6.94],[7.5,9.4],[10,11.68],[12.5,14.1],[15,17.1],[17.5,19.3],[19.6,20.89],[21.4,22.14],[22.58,24],[25,27.1],[27.5,29.32],[30,30.66],[32,32.63],[34,34.72],[35,36.85],[37.5,37.94],[38.14,38.65],[38.81,39.96],[40.8,42.4],[43,45.7],[46.25,49.25],[49.31,50.91],[51.5,52.28],[52.4,53],[54.1,54.3],[55,55.4],[55.64,56.1],[56.27,57.16],[57.6,59.5],[60,61.75],[62.5,63.21],[63.65,64.88],[65,68]];
 function display(force=false){
  if(!ready)return;if(opening){poster();return}
  let u=position;if(still.matches){for(let [m,n] of scenes)if(position>=m)u=n}
@@ -353,6 +378,12 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&active)sto
 const cinema=$('cinema');$('full').hidden=!cinema.requestFullscreen;$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():cinema.requestFullscreen();
 new ResizeObserver(layout).observe(stage);still.addEventListener('change',()=>display(true));
 const data={
+ "login": "stills/login.png",
+ "portal": "stills/portal.png",
+ "watch": "stills/watch.png",
+ "flag": "stills/flag.png",
+ "emptydx": "stills/emptydx.png",
+ "pre": "stills/pre.png",
  "ward": "stills/ward.png",
  "admit": "stills/admit.png",
  "detail": "stills/detail.png",
