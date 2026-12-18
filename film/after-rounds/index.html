@@ -1,10 +1,10 @@
 <!doctype html>
-<!-- After Rounds / Cut 05 / 17 Dec 2026 • SMARTER 0.6.7 launch film • original local production. Keep the stage sized when the landscape header is hidden. -->
+<!-- After Rounds / Cut 05 / 19 Dec 2026 • SMARTER 0.6.11 launch film • original local production. Keep the stage sized when the landscape header is hidden. -->
 <html lang="en"><head><!-- 18 Dec 2026 • Between Rounds II starts on play. --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>After Rounds · A SMARTER film</title><meta name="theme-color" content="#050a14">
+<link rel="icon" href="../../app/compact.svg"><title>After Rounds · A SMARTER film</title><meta name="theme-color" content="#050a14">
 <style>
 :root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;background:#050a14;color:#f6f9ff}*{box-sizing:border-box}body{margin:0}main{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100vh;height:100dvh;max-width:2100px;margin:auto;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
-header,footer,nav{display:flex;align-items:center}header,footer{padding:0 clamp(12px,3vw,50px);gap:16px}header{height:56px;justify-content:space-between}a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation}button{padding:0;border:0;background:none}button,header a{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}header a{font-size:15px;font-weight:630;letter-spacing:-.02em}header span{font-size:13px;color:#adbedb}header a:last-child{color:#a0caff}svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}section{min-height:0;position:relative;display:grid;place-items:center;overflow:hidden;background:#030612}canvas{display:block;max-width:100%;max-height:100%;object-fit:contain;position:absolute;inset:0;margin:auto;cursor:pointer}
+header,footer,nav{display:flex;align-items:center}header,footer{padding:0 clamp(12px,3vw,50px);gap:16px}header{height:56px;justify-content:space-between}a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation}button{padding:0;border:0;background:none}button,header a{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}header a{font-size:15px;font-weight:630;letter-spacing:-.02em}header span{font-size:13px;color:#adbedb}header a:last-child{color:#a0caff}svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}section{min-height:0;position:relative;display:grid;place-items:center;overflow:hidden;background:#030612}canvas,#stage video{display:block;max-width:100%;max-height:100%;object-fit:contain;position:absolute;inset:0;margin:auto;cursor:pointer}
 footer{height:74px;gap:14px}footer span{color:#d0dbf0;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}#seek{width:100%;height:38px;min-width:46px;appearance:none;background:transparent;cursor:pointer;--progress:0%}#seek::-webkit-slider-runnable-track{height:4px;background:linear-gradient(to right,#81adff var(--progress),#39455b var(--progress));border-radius:12px}#seek::-webkit-slider-thumb{appearance:none;height:14px;width:14px;margin-top:-5px;border-radius:50%;background:white}#seek::-moz-range-track{height:4px;background:#39455b}#seek::-moz-range-progress{height:4px;background:#81adff}#seek::-moz-range-thumb{border:0;background:white;border-radius:50%}
 #start{position:absolute;bottom:12%;border-radius:100px;background:white;color:#091936;font-size:17px;font-weight:650;letter-spacing:-.022em;padding:16px 27px;gap:10px;box-shadow:0 8px 30px #030e2e3b}#start svg{height:17px;width:17px}#start.end{background:#164bd6;color:white}button:hover,a:hover{color:#99c1ff}#start:hover{background:#e2ecff;color:#0b1938}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #91baff;outline-offset:2px}details{width:min(760px,90%);margin:18px auto 64px;line-height:1.6;color:#bfcee5}summary{cursor:pointer;color:white}details b{color:#fff}details p{margin:18px 0}details a{text-decoration:underline}[hidden]{display:none!important}#hint{position:absolute;bottom:5%;font-size:14px;background:#05102add;color:white;border-radius:24px;padding:9px 14px}
 @media(max-width:640px){header{height:46px}footer{height:61px;gap:5px;padding:0 6px}footer span{font-size:12px}header span{font-size:12px}#start{font-size:16px;bottom:9%;padding:12px 19px}}@media(max-width:360px){header{gap:5px;padding-inline:6px}header a{font-size:13px}header span{font-size:11px}}@media(max-height:510px) and (orientation:landscape){main{grid-template-rows:minmax(0,1fr) auto}header{display:none}footer{height:45px}#start{bottom:5%;padding:8px 18px;font-size:14px}}
@@ -24,13 +24,15 @@ footer{height:74px;gap:14px}footer span{color:#d0dbf0;font-size:14px;font-varian
 <p><b>In SMARTER.</b> Choose the diagnosis and check the ICD-10 code, group, category and complexity. Change any suggestions that don’t fit. With SMART autofill installed, tap Log all. Sign in to your own SMART account, review the three entries and confirm. The example shows three completed practice saves.</p>
 <p><b>19:04.</b> Mai asks, “Dinner?” “On my way.”</p>
 <p>Better rounds. Easier logbooks. <a href="../../try/index.html">Try SMARTER with sample cases</a>.</p>
-<p>SMARTER 0.6.7. The ward and autofill screens use the app with fictional cases. The chat and labels are illustrations. The SMART sign-in and menu use parts of iPhone captures. The entry form is reconstructed from a mobile reference with fictional people, dates and courses. Playback is condensed. No live records were created.</p>
+<p>SMARTER 0.6.11. The ward and autofill screens use the app with fictional cases. The chat, labels and condensed SMART form are illustrations. The SMART sign-in and menu use parts of iPhone captures. The entry form is reconstructed from a mobile reference with fictional people, dates and courses. Playback is condensed. No live records were created.</p>
 <p>Music · Between Rounds II</p>
 </details>
 <audio id="score" preload="none" src="between-rounds-ii.m4a"></audio>
 <script>
+const targets={"admit":{".bed":[[0,304,390,89],[0,393,390,89],[0,482,390,90]]},"detail":{".ps-plan":[[27,645,336,60]],"#psWatch":[[142,771,107,46]]},"watch":{"[data-v=\"watch\"]":[[202,55,67,45]]},"flag":{".bed":[[0,240,390,90]]},"dx":{"#sugg button":[[30,205,330,43],[30,248,330,43],[30,292,330,43],[30,335,330,43],[30,378,330,64]],"diagnosis":[[30,292,330,43]]},"picked":{"#icd":[[29,240,332,48]],"#smartSum > *":[[29,356,107,101],[142,356,107,101],[254,356,107,101]]},"ready":{"#logAll":[[181,170,193,36]]},"list":{"#runauto":[[14,539,173,43]],"#runstep":[[195,545,112,32]]},"check":{"#runauto":[[14,481,173,43]],"#runstep":[[195,487,112,32]],".case":[[14,566,362,85],[14,659,362,85],[14,752,362,72]],".item":[],".card":[]}};
+// 19 Dec 2026 • Measure controls from the same fictional capture as the frame.
 // 18 Dec 2026: fictional HNs use the Gregorian year suffix.
-/* After Rounds • Cut 05 • 17 Dec 2026 • SMARTER 0.6.7 • fictional LINE chat, stickers and recorded-layout SMART reconstruction. */
+/* After Rounds • Cut 05 • 17 Dec 2026 • SMARTER 0.6.11 • fictional LINE chat, stickers and recorded-layout SMART reconstruction. */
 const canvas=document.querySelector('canvas'),c=canvas.getContext('2d',{alpha:false}),D=70;
 let W,H,X,Y,P,pix,images={},t,quiet=false;
 const ink='#0b152a',blue='#194ed9',navy='#071128',white='#fff',ice='#eaf1ff',silver='#b7c9ea',coral='#ff805f',mint='#94f4c9';
@@ -309,7 +311,7 @@ function practice(i,manual=false){
     if(j===5&&t<30.28||j===13){
      c.font='430 14.6px Arial';box(12+c.measureText(v).width,y+25,1.4,19,0,blue)
     }
-    if(j===5)flash(215,y+78,30.09,.6);
+    if(j===5)flash(215,y+34,30.09,.6);
     if(j===10)flash(79,y+35,31.8,.62);
    }
   });
@@ -323,6 +325,15 @@ function practice(i,manual=false){
  chromeBars();
  if(!manual)screen('open'+i,0,759,390,73,0,771,390,73)
 }
+// These coordinates are in the original 390 × 844 screenshot space.
+function target(scene,key,i=0){return targets[scene][key].at(i)}
+function ring(rect,color,r=9,fill=null){
+ const [x,y,w,h]=rect;
+ box(x+1,y+1,w-2,h-2,r,fill,color,2)
+}
+function tapTarget(rect,when,scale){
+ const [x,y,w,h]=rect;flash(x+w/2,y+h/2,when,scale)
+}
 function intro(){
  bg('day');
  const v=e(t,11.85,12.74),a=inAt(10,.67),p=e(t,14.92,15.63);
@@ -332,9 +343,14 @@ function intro(){
   screen(t>=15.15?'admit':'ward',0,44,390,800,0,0,390,844);
   if(t>=15.15){
    let k=inAt(15.15,.32);
-   box(0,444,390,88,0,'#f8f9fb');
-   opacity(k,()=>screen('admit',0,446+10*(1-k),390,83,0,424,390,88));
-   opacity(k*(1-e(t,16.6,17.31)),()=>box(4,447,382,81,10,'#165dff09','#2462fa',2))
+   const [x,y,width,height]=target('admit','.bed',-1);
+   // Match the exact transform of the board, including its status bar.
+   at(0,44,1,0,()=>{
+    c.scale(1,800/844);
+    box(x,y,width,height,0,'#f8f9fb');
+    opacity(k,()=>screen('admit',x,y,width,height,x,y,width,height));
+    opacity(k*(1-e(t,16.6,17.31)),()=>ring([x+3,y,width-6,height],blue,10,'#165dff09'))
+   });
   }
  });
  let xx=P?X:413,yy=P?168:430;
@@ -399,15 +415,15 @@ function notes(){
  let xx=P?X:1092,yy=P?932:450,w=(P?715:556)+20*e(t,17.5,20.4),left=P?X:396,yt=P?142:435;
  if(t<21.39){
   closeUp(t>=20.58?'watched':'detail',xx,yy+70*(1-inAt(17.48)),w,337,838,{fn:()=>{
-    opacity(inAt(17.97,.42)*(1-e(t,19.6,20.15)),()=>box(25,645,340,61,11,null,'#ef6e47',2));flash(199,795,20.22,.66)
+    opacity(inAt(17.97,.42)*(1-e(t,19.6,20.15)),()=>ring(target('detail','.ps-plan'),coral,11));tapTarget(target('detail','#psWatch'),20.22,.66)
   }});
   if(t<19.6)words(['“Mai to','follow up.”'],left,yt,P?78:86,17.49,[white,'#a9caff']);
   else words(['Flag it','for later.'],left,yt,P?84:77,19.58,[white,coral]);
  }else{
   let q=inAt(21.36,.44);
   closeUp(t<22.57?'watch':'flag',xx,yy+45*(1-q),P?743:587,0,t<22.57?525:410,{fn:()=>{
-    flash(250,82,22.19,.69);
-    if(t>22.65)opacity(inAt(22.65,.4),()=>box(5,235,380,88,10,null,'#245cf2',1.9))
+    tapTarget(target('watch','[data-v="watch"]'),22.19,.69);
+    if(t>22.65)opacity(inAt(22.65,.4),()=>ring(target('flag','.bed'),blue))
   }});
   words(['Tap Watch.','There it is.'],left,yt,P?76:82,21.4,[white,'#a7c6ff'],'center',W*.84,1.05)
  }
@@ -420,12 +436,12 @@ function dx(){
  w+=pan*(P?22:76);
  closeUp(picked?'picked':t<38.14?'emptydx':t<38.81?'pre':'dx',xx+100*(1-a),yy,w,top,bottom,{fn:()=>{
  if(!picked){
- if(t>39.26)opacity(inAt(39.26,.32),()=>box(30,292,330,43,8,'#164ffb0d',blue,1.6));
- flash(197,315,40.42,.71)
+ if(t>39.26)opacity(inAt(39.26,.32),()=>ring(target('dx','diagnosis'),blue,8,'#164ffb0d'));
+ tapTarget(target('dx','diagnosis'),40.42,.71)
  }else{
  let k=e(t,41,41.47);
- opacity(k*(1-e(t,42.8,43.28)),()=>box(32,241,326,46,9,null,blue,2));
- if(t>=43.1){for(let j=0;j<3;j++)opacity(inAt(43.1+j*.46,.4),()=>box(28+111*j,354,109,103,10,null,blue,1.9))}
+ opacity(k*(1-e(t,42.8,43.28)),()=>ring(target('picked','#icd'),blue));
+ if(t>=43.1){for(let j=0;j<3;j++)opacity(inAt(43.1+j*.46,.4),()=>ring(target('picked','#smartSum > *',j),blue))}
  }
  }});
  if(!picked)words(['Choose the','diagnosis.'],P?X:397,P?139:437,P?75:88,37.49,[ink,blue]);
@@ -436,7 +452,7 @@ function dx(){
 function log(){
  bg('cobalt');let a=inAt(46.25);
  let w=P?716:580,xx=P?X:1100, yy=P?914:450;
- closeUp('ready',xx,yy+74*(1-a),w,0,520,{fn:()=>{opacity(.98*inAt(47.8,.5),()=>box(176,118,203,46,14,null,'#ff7d55',2.5));flash(275,141,48.89,.83)}});
+ closeUp('ready',xx,yy+74*(1-a),w,0,520,{fn:()=>{opacity(.98*inAt(47.8,.5),()=>ring(target('ready','#logAll'),coral,12));tapTarget(target('ready','#logAll'),48.89,.83)}});
  words(['Three ready.','Log all.'],P?X:405,P?134:425,P?77:95,46.24,[white,'#c1e6ff'],'center',P?815:734,.68);
  opacity(inAt(47.14),()=>text('With SMART autofill installed',P?X:405,P?1547:612,P?34:31,white,500))
 }
@@ -445,7 +461,7 @@ function review(){
  if(t<51.5){
   if(t<50.22)actual('login',xx,yy+(1-a)*65,508,0,608);
   else actual('portal',xx,yy,544,0,578,()=>{
-    flash(115,197,50.52,.59);
+    flash(123,194,50.52,.59);
     opacity(inAt(50.25,.28),()=>box(24,177,198,38,8,null,'#db7b3b',1.6))
   });
   words(['Open SMART.'],P?X:382,P?122:414,P?89:80,49.31,[ink],'center',P?831:690);
@@ -453,8 +469,8 @@ function review(){
   return
  }
  closeUp(t>52.34?'check':'list',xx,yy+46*(1-inAt(51.45,.49)),597,344,836,{fn:()=>{
-  if(t>52.36)opacity(inAt(52.36,.33)*(1-e(t,53.61,54)),()=>box(14,751,361,73,13,null,blue,2));
-  flash(105,501,54.36,.78)
+  if(t>52.36)opacity(inAt(52.36,.33)*(1-e(t,53.61,54)),()=>ring(target('check','.case',-1),blue,13));
+  tapTarget(target('check','#runauto'),54.36,.78)
  }});
  words(['Check the list.','Confirm to save.'],P?X:389,P?138:428,P?76:76,51.48,[ink,blue],'center',P?820:712,.49)
 }
@@ -489,7 +505,14 @@ function dinner(){
  else{words(['“Dinner?”'],x,362,91,62.5,[white]);words(['“On my way.”'],x,489,87,63.63,[mint])}
 }
 function end(){
- bg('day');let a=inAt(65,.85);opacity(a,()=>titleBrand(X,Y-55+38*(1-a),P?133:164));opacity(inAt(65.62,.66),()=>text('Better rounds. Easier logbooks.',X,Y+91,P?49:57,ink,560,'center',-.024,W*.91));
+ bg('day');
+ const a=inAt(65,.27),b=inAt(65.31,.27),side=P?198:154;
+ opacity(a,()=>at(X,Y-(P?197:160)+14*(1-a),1,0,()=>{
+   box(-side/2,-side/2,side,side,side*.23);c.clip();
+   c.drawImage(images.stamp,-side/2,-side/2,side,side)
+ }));
+ opacity(b,()=>titleBrand(X,Y+40+12*(1-b),P?122:144));
+ opacity(inAt(65.66,.27),()=>text('Better rounds. Easier logbooks.',X,Y+166,P?46:54,ink,560,'center',-.024,W*.91));
 }
 function frame(now){
  t=Math.min(70,Math.max(0,now));c.setTransform(pix,0,0,pix,0,0);
@@ -503,14 +526,14 @@ let active=false,opening=true,ready=false,position=0,base=0,raf=0,was=false,drag
 const still=matchMedia('(prefers-reduced-motion: reduce)');
 const scenes=[[0,1.42],[2.15,2.92],[3.09,3.93],[4.1,4.52],[5.1,5.93],[6.28,6.94],[7.5,9.4],[10,11.68],[12.5,14.1],[15,17.1],[17.5,19.3],[19.6,20.89],[21.4,22.14],[22.58,24],[25,27.1],[27.5,29.04],[29.25,30.2],[30.28,30.9],[31.25,32.65],[33.05,34.72],[35,36.85],[37.5,37.94],[38.14,38.65],[38.81,39.96],[40.8,42.4],[43,45.7],[46.25,49.25],[49.31,50.11],[50.22,50.91],[51.5,52.28],[52.4,53],[54.1,54.3],[55,55.4],[55.64,56.1],[56.27,57.16],[57.6,59.5],[60,61.75],[62.5,63.21],[63.65,64.88],[65,68]];
 function display(force=false){
- if(!ready)return;if(opening){poster();return}
- let u=position;if(still.matches){for(let [m,n] of scenes)if(position>=m)u=n}
+ if(!ready)return;if(nativePlaying())return;if(opening){poster();return}
+ let u=Math.floor(position*30)/30;if(still.matches){for(let [m,n] of scenes)if(position>=m)u=n}
  if(force||last!==u)frame(u);last=u
 }
 function layout(){
  let a=stage.clientWidth,b=stage.clientHeight,port=a/b<.94,ratio=port?9/16:16/9;
  let w=Math.min(a,b*ratio),h=w/ratio;canvas.style.width=w+'px';canvas.style.height=h+'px';
- let res=Math.min(port?1080:1920,Math.max(320,Math.round(w*(devicePixelRatio||1))));
+ let res=Math.min(port?900:1600,Math.max(320,Math.round(w*(devicePixelRatio||1))));
  size(port,res);display(true)
 }
 function timeLabel(n){return Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0')}
@@ -519,16 +542,62 @@ function ui(){
  play.title=play.ariaLabel;start.hidden=!opening&&position<D;start.classList.toggle('end',position>=D);
  start.innerHTML=tri+(position>=D?'Replay':'Watch the film')
 }
+let lastProgress=-1;
 function progress(){
+ const label=timeLabel(position);
+ if(clock.textContent!==label){clock.textContent=label;seek.setAttribute('aria-valuetext',label+' of 1:10')}
+
  if(!drag)seek.value=position;seek.style.setProperty('--progress',(position/D*100)+'%');
- clock.textContent=timeLabel(position);seek.setAttribute('aria-valuetext',timeLabel(position)+' of 1:10')
+
 }
 let follow=()=>base+(performance.now()-baseMs)/1000, beginMusic=()=>{},stopMusic=()=>{},jumpMusic=()=>{},baseMs=0;
+let nativePlaying=()=>false;
 // 18 Dec 2026 • Between Rounds II. The audio clock keeps the film in sync when buffering.
-const music=$('score'),vol=$('volume'),freeClock=follow;
+// 19 Dec • Let the system decoder play the two approved 30 fps masters.
+const audio=$('score'),vol=$('volume'),freeClock=follow;
+let music=audio;
+const movie=document.createElement('video');
+movie.playsInline=true;
+movie.preload='none';
+movie.setAttribute('aria-label','After Rounds');
+movie.style.visibility='hidden';
+movie.style.width=movie.style.height='100%';
+movie.onclick=()=>toggle();
+stage.insertBefore(movie,start);
+function sourceForStage(){return stage.clientWidth/stage.clientHeight<.94?'portrait.mp4':'landscape.mp4'}
+let nativeSource='';
+function preferVideo(){
+ return !still.matches && !!movie.canPlayType('video/mp4; codecs="avc1.640028, mp4a.40.2"');
+}
+nativePlaying=()=>music===movie&&synced&&!opening&&!still.matches;
+function showVideo(){
+ if(!nativePlaying())return;
+ movie.style.visibility='visible';canvas.style.visibility='hidden'
+}
+function showCanvas(){
+ movie.style.visibility='hidden';canvas.style.visibility='visible';last=-1
+}
+movie.addEventListener('loadeddata',showVideo);
+movie.addEventListener('playing',showVideo);
+movie.addEventListener('seeked',showVideo);
+function toCanvas(){
+ if(music!==movie)return;
+ attempt++;clearTimeout(stallTimer);music=audio;audio.muted=movie.muted;movie.pause();showCanvas();
+ base=position;baseMs=performance.now();display(true);
+ if(active)beginMusic();else jumpMusic()
+}
+still.addEventListener('change',()=>{if(still.matches)toCanvas()});
+new ResizeObserver(()=>{
+ if(music!==movie||nativeSource===sourceForStage())return;
+ if(opening){movie.src=nativeSource=sourceForStage();return}
+ toCanvas()
+}).observe(stage);
 let synced=true,attempt=0,stallTimer;
 // Download once so seeking works even when a static host ignores HTTP Range.
 async function prepareScore(){
+ if(preferVideo()){
+  music=movie;movie.src=nativeSource=sourceForStage();return
+ }
  if(location.protocol==='file:')return;
  const request=new AbortController();
  const timer=setTimeout(()=>request.abort(),15000);
@@ -551,6 +620,7 @@ function speaker(){
 speaker();
 vol.onclick=()=>{music.muted=!music.muted;speaker()};
 function continueSilently(){
+ if(music===movie){toCanvas();return}
  if(!synced||!active)return;
  synced=false;stopMusic();vol.hidden=true;
  base=position;baseMs=performance.now();
@@ -562,12 +632,14 @@ function checkBuffer(){
  clearTimeout(stallTimer);
  if(active&&synced)stallTimer=setTimeout(continueSilently,8000);
 }
-music.addEventListener('error',continueSilently);
-music.addEventListener('waiting',checkBuffer);
-music.addEventListener('playing',()=>clearTimeout(stallTimer));
-music.addEventListener('pause',()=>{
- if(synced&&active&&music.paused&&!music.ended&&!music.error)stop();
-});
+for(const el of [audio,movie]){
+ el.addEventListener('error',()=>{if(el===music)continueSilently()});
+ el.addEventListener('waiting',()=>{if(el===music)checkBuffer()});
+ el.addEventListener('playing',()=>{if(el===music)clearTimeout(stallTimer)});
+ el.addEventListener('pause',()=>{
+  if(el===music&&synced&&active&&el.paused&&!el.ended&&!el.error)stop();
+ });
+}
 follow=()=>synced?(music.ended?D:music.currentTime):freeClock();
 stopMusic=()=>{attempt++;clearTimeout(stallTimer);music.pause()};
 jumpMusic=()=>{if(synced&&!music.error)music.currentTime=position};
@@ -584,7 +656,7 @@ beginMusic=()=>{
 
 function tick(){
  if(!active)return;
- position=Math.min(D,Math.max(0,follow()));display();progress();
+ position=Math.min(D,Math.max(0,follow()));display();if(Math.abs(position-lastProgress)>=.1){progress();lastProgress=position}
  if(position>=D-.017){position=D;active=false;stopMusic();ui();progress();return}
  raf=requestAnimationFrame(tick)
 }
@@ -619,7 +691,8 @@ const data={
  "open0": "stills/open0.png",
  "open1": "stills/open1.png",
  "open2": "stills/open2.png",
- "done": "stills/done.png"
+ "done": "stills/done.png",
+ "stamp": "../../app/icon-512.png"
 };
 Promise.all([prepareScore(),...Object.entries(data).map(async ([key,src])=>{let im=new Image();images[key]=im;im.src=src;await im.decode()})]).then(()=>{
  ready=true;start.disabled=false;play.disabled=false;layout();ui()
