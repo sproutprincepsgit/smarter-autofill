@@ -35,7 +35,7 @@ code{font-size:13px;background:#F3F4F6;padding:1px 5px;border-radius:6px;word-br
   <label for="cid">OAuth client ID (from Google Cloud)</label>
   <input id="cid" placeholder="1234567890-abc.apps.googleusercontent.com" autocomplete="off">
   <label for="sid">SMARTER script ID</label>
-  <input id="sid" value="1IqwYeIMZT5DiH3UJi_v9fvBJJmdspn7zWW14TGylBHI2kVdTon62ibW6" autocomplete="off">
+  <input id="sid" value="11k6OEkkAYiOIPuGRUITDKy3JLSFsG0PBtvU-0y20b0sBiLLDEY2JHRJ7" autocomplete="off">
   <label><input type="checkbox" id="dev" style="width:auto"> Use the latest saved code (devMode, owner only)</label>
   <button id="go">Sign in with Google and test</button><button id="boot" class="soft" disabled>Also open my first group</button>
 </div>
@@ -56,7 +56,9 @@ var tok='',groups=[],t0=0;
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function mark(id,ok,msg){var e=$(id);e.className=ok?'ok':'bad';e.innerHTML=(ok?'✓ ':'✗ ')+e.innerHTML.replace(/^[✓✗] /,'').replace(/<small>.*$/,'')+(msg?'<br><small>'+esc(msg)+'</small>':'')}
-try{$('cid').value=localStorage.getItem('lab:cid')||'';var s=localStorage.getItem('lab:sid');if(s)$('sid').value=s}catch(e){}
+try{$('cid').value=localStorage.getItem('lab:cid')||'';var s=localStorage.getItem('lab:sid');if(s&&s.indexOf('1IqwYe')!==0)$('sid').value=s}catch(e){}
+/* 18 Dec 2026: a ready-made test link (…/lab/#cid=…&sid=…) fills both boxes, so a second student only signs in */
+(function(){var h=new URLSearchParams((location.hash||'').slice(1));if(h.get('cid'))$('cid').value=h.get('cid');if(h.get('sid'))$('sid').value=h.get('sid')})();
 function gsiReady(){mark('s1',true)}
 function run(fn,params){return fetch('https://script.googleapis.com/v1/scripts/'+encodeURIComponent($('sid').value.trim())+':run',{method:'POST',
   headers:{'Authorization':'Bearer '+tok,'Content-Type':'application/json'},body:JSON.stringify({'function':fn,parameters:params||[],devMode:$('dev').checked})})
@@ -72,7 +74,8 @@ $('go').onclick=function(){var cid=$('cid').value.trim();if(!/\.apps\.googleuser
         if(h&&h.email){mark('s4',true,h.email+' · '+groups.length+(groups.length===1?' group: ':' groups: ')+groups.map(function(g){return g.name}).join(', '));$('boot').disabled=!groups.length;
           var t1=Date.now();run('app_home').then(function(){$('out').textContent='Second call (warm): '+(Date.now()-t1)+' ms'},function(){})}
         else mark('s4',false,'No email came back: the script did not run as you')},
-        function(e){mark('s3',false,e.message)})},
+        function(e){if(/APPACCESS/.test(e.message)){mark('s3',true,'SMARTER answered: this account isn’t approved there yet');mark('s4',true,'It ran as you: SMARTER checked your own account (approval is a separate step)');return}
+          mark('s3',false,e.message)})},
     error_callback:function(e){if(tok)return;   /* Google also reports popup_closed after a good sign-in: ignore it then */
       setTimeout(function(){if(!tok)mark('s2',false,(e&&e.type)||'Sign-in window closed or blocked')},1500)}}).requestAccessToken({prompt:''})};
 $('boot').onclick=function(){if(!groups.length)return;var g=groups[0],t=Date.now();$('out').textContent='Opening '+g.name+'…';

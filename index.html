@@ -151,7 +151,7 @@ body.a{--nav-bg:rgba(255,255,255,.86);--nav-ink:var(--ink);--nav-line:var(--line
   <nav aria-label="Main">
     <a href="#how">How it works</a><a href="#install">Install</a><a href="guide/">Guide</a><a href="try/">Try it</a>
   </nav>
-  <a class="btn pri sm" id="openApp" data-app href="https://script.google.com/a/macros/g.swu.ac.th/s/AKfycbx3AMRU5XB-tA5l2PNQ1eVAh3FXWvOUlykEyWJqIs45RuYulB54qFWEUgsBaQ2I_kjl/exec">Open SMARTER</a>
+  <a class="btn pri sm" id="openApp" data-app href="app/">Open SMARTER</a>
 </div></header>
 <section class="hero"><div class="glow" aria-hidden="true"></div><div class="wrap">
   <div>
@@ -235,14 +235,14 @@ body.a{--nav-bg:rgba(255,255,255,.86);--nav-ink:var(--ink);--nav-line:var(--line
 <section class="s tight"><div class="wrap">
   <div class="cta">
     <div><h2>Ready for your next rotation?</h2><p>Start a group in a minute, or join the one your friends made.</p></div>
-    <div class="acts"><a class="btn pri" data-app href="https://script.google.com/a/macros/g.swu.ac.th/s/AKfycbx3AMRU5XB-tA5l2PNQ1eVAh3FXWvOUlykEyWJqIs45RuYulB54qFWEUgsBaQ2I_kjl/exec">Open SMARTER</a><a class="btn sec" href="guide/">Read the guide</a></div>
+    <div class="acts"><a class="btn pri" data-app href="app/">Open SMARTER</a><a class="btn sec" href="guide/">Read the guide</a></div>
   </div>
 </div></section>
 
 <footer><div class="wrap">
   <div class="cols">
     <div><a class="logo f" href="./" aria-label="SMARTER home"><b>SM</b>ART<i>ER</i></a><p style="margin:0;max-width:24em">Your group’s ward list on everyone’s phone, and your SMART logbook filled in for you. Made by a medical student.</p></div>
-    <div><h4>SMARTER</h4><ul><li><a data-app href="https://script.google.com/a/macros/g.swu.ac.th/s/AKfycbx3AMRU5XB-tA5l2PNQ1eVAh3FXWvOUlykEyWJqIs45RuYulB54qFWEUgsBaQ2I_kjl/exec">Open SMARTER</a></li><li><a href="try/">Try it</a></li><li><a href="film/after-rounds/">The film</a></li><li><a href="guide/">Guide</a></li></ul></div>
+    <div><h4>SMARTER</h4><ul><li><a data-app href="app/">Open SMARTER</a></li><li><a href="try/">Try it</a></li><li><a href="film/after-rounds/">The film</a></li><li><a href="guide/">Guide</a></li></ul></div>
     <div><h4>Autofill</h4><ul><li><a href="#install">Install</a></li><li><a href="guide/#af-install">iPhone pictures</a></li><li><a href="https://smart.med.swu.ac.th/" target="_blank" rel="noopener">SMART</a></li></ul></div>
     <div><h4>About</h4><ul><li><a href="https://github.com/sproutprincepsgit/smarter-autofill/blob/main/PRIVACY.md">Privacy</a></li><li><a href="https://github.com/sproutprincepsgit/smarter-autofill/blob/main/TERMS.md">Terms</a></li><li><a href="https://github.com/sproutprincepsgit/smarter-autofill/blob/main/LICENSE">Licence</a></li><li><a href="mailto:smarter.app.th@gmail.com">Contact</a></li></ul></div>
   </div>
@@ -318,9 +318,8 @@ body.a{--nav-bg:rgba(255,255,255,.86);--nav-ink:var(--ink);--nav-line:var(--line
   show(detect());
   /* Show the version on offer: read it from the file's header (same site) */
   try{fetch(FILE,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/@version\s+([0-9.]+)/.exec(t||'');if(m)document.getElementById('ver').textContent='Version '+m[1]}).catch(function(){})}catch(e){}
-  if(typeof SMARTER_APP==='string'&&/^https:\/\/script\.google\.com\/[^?#]*\/exec$/.test(SMARTER_APP)){
-    [].forEach.call(document.querySelectorAll('a[data-app]'),function(a){a.href=SMARTER_APP});
-  }
+  /* 0.6.9 (18 Dec 2026): Open SMARTER goes to SMARTER on GitHub (app/). The classic Apps Script link stays in app-link.js:
+     the GitHub page offers it if Google ever refuses, and the autofill still uses it to fetch cases. */
 })();
 </script>
 </body>

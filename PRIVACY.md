@@ -1,8 +1,8 @@
 # SMARTER Privacy Notice
 
-**Version 1.3 · effective 17 December 2026**
+**Version 1.4 · effective 21 December 2026**
 (1.1: anonymous weekly usage counts; 1.2: Access log sheet; 1.3: feedback, SMART check-ins, joins approved by the
-maintainer during the pilot, what group sheets hold and who is responsible for them)
+maintainer during the pilot, what group sheets hold and who is responsible for them; 1.4: SMARTER on GitHub Pages, subgroups)
 SMARTER and SMART Logbook Autofill · © 2026 sproutprincepsgit (the "Owner")
 
 This notice explains what personal data SMARTER handles, under Thailand's Personal Data Protection Act
@@ -50,13 +50,22 @@ notes, and ward tasks (who added and ticked them; a ticked task is deleted 24 ho
 category of personal data (PDPA section 26).** It is kept because your faculty's logbook asks for these
 details. It is there for the patient's care team and the students' own training records, nothing else.
 
-- Members of your group can see the group sheet. The group owner shares it and must remove people who leave.
+- Members of your group can see the group sheet. If your group works in subgroups (10A, 11A…), the board opens on your
+  subgroup, but everyone in the group can still see every subgroup's patients under All. The group owner shares it and must remove people who leave.
 - Keep it only as long as the logbook needs it: end the group at the end of the rotation (SMARTER offers this)
   and delete what you no longer need, following the faculty's rules.
 - Never put photos, ID card numbers, phone numbers or addresses in SMARTER (the Terms of Use).
 - What SMARTER sends to SMART is what SMART's own form asks for, and you check each case before it is saved.
 
-### C. In your browser: the autofill
+### C. SMARTER on GitHub Pages
+
+SMARTER's screens load from GitHub Pages (`sproutprincepsgit.github.io/smarter-autofill/app/`). When you sign in, Google
+gives that page a token for your own account, kept on your device for up to an hour (Sign out on this device removes it).
+Every call goes from your browser straight to Google, which runs SMARTER as you, exactly like the classic Apps Script link.
+GitHub only sends the page's files: it never receives your group's data, but like any website it sees your IP address and
+browser when the page loads (GitHub's own privacy statement covers that).
+
+### D. In your browser: the autofill
 
 The autofill saves your settings, laptop key and a copy of the abbreviation list in your browser. It reads
 and fills SMART pages you open, and talks only to SMART and to SMARTER (Google). During a rotation check-in it
@@ -89,6 +98,7 @@ will first get the approvals it needs and a new version of this notice.
 - **Google** stores and runs SMARTER (Apps Script, Sheets, Drive). Google's servers may be outside Thailand.
   This transfer is needed to provide SMARTER to you (PDPA section 28), and Google applies its own safeguards and
   terms.
+- **GitHub** hosts SMARTER's page files (section 2C). It receives no data from SMARTER.
 - **Maintainers** appointed by the Owner, to approve access and joins and to read feedback. When a maintainer
   stops, they hand over or delete the Access log and feedback sheets in their Drive.
 - **Authorities**, only if the law requires it.
