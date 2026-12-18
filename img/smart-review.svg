@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 780" width="390" height="780" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" fill="#152944">
+  <title>SMART logbook · illustrative review screen with fictional data</title>
+  <defs>
+    <g id="check" fill="none" stroke="#16705b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="0" cy="0" r="11" fill="#daf5ec" stroke="none"/>
+      <path d="M-5 0l3.5 3.5 6.5-7"/>
+    </g>
+  </defs>
+  <rect width="390" height="780" fill="#f3f6fb"/>
+  <path d="M0 0h390v65H0z" fill="#fff"/>
+  <path d="M0 65h390" stroke="#dce4ef"/>
+  <text x="23" y="42" font-size="23" font-weight="750" letter-spacing="1">SMART</text>
+  <text x="366" y="41" font-size="16" font-weight="600" text-anchor="end" fill="#516681">Example screen</text>
+  <text x="22" y="116" font-size="31" font-weight="700" letter-spacing="-1">Review cases</text>
+  <text x="23" y="149" font-size="18" fill="#485d79">Clinical logbook · OB-GYN</text>
+  <rect x="18" y="174" width="354" height="411" rx="19" fill="#fff" stroke="#dce4ee"/>
+  <path d="M37 174h316q19 0 19 19v39H18v-39q0-19 19-19" fill="#e1ecff"/>
+  <g fill="#174aab" font-size="18" font-weight="650">
+    <text x="36" y="210">Filled by SMARTER</text>
+    <text x="353" y="210" text-anchor="end">1 of 3</text>
+  </g>
+  <path d="M36 321h317M36 407h317M36 492h317" stroke="#e1e8f2"/>
+  <g fill="#576981" font-size="16">
+    <text x="36" y="264">Hospital number</text>
+    <text x="36" y="351">Diagnosis</text>
+    <text x="36" y="437">ICD-10</text>
+    <text x="202" y="437">Setting</text>
+    <text x="36" y="522">Rotation dates</text>
+  </g>
+  <g font-size="22" font-weight="600">
+    <text x="36" y="295">000103-26</text>
+    <text x="36" y="382">Pre-eclampsia</text>
+    <text x="36" y="469">O14.9</text>
+    <text x="202" y="469">Inpatient</text>
+    <text x="36" y="555">16 Nov – 11 Jan</text>
+  </g>
+  <use href="#check" x="341" y="286"/><use href="#check" x="341" y="374"/>
+  <use href="#check" x="150" y="461"/><use href="#check" x="341" y="461"/>
+  <use href="#check" x="341" y="547"/>
+  <text x="195" y="637" font-size="18" text-anchor="middle" fill="#465c77">Check each case before saving.</text>
+  <rect x="22" y="662" width="346" height="62" rx="15" fill="#1d50cf"/>
+  <text x="195" y="701" text-anchor="middle" fill="#fff" font-size="21" font-weight="650">Save 3 to SMART</text>
+  <text x="195" y="761" text-anchor="middle" fill="#1d50bf" font-size="17" font-weight="600">One at a time</text>
+</svg>

@@ -29,6 +29,7 @@ footer{height:74px;gap:14px}footer span{color:#d0dbf0;font-size:14px;font-varian
 </details>
 <audio id="score" preload="none" src="between-rounds-ii.m4a"></audio>
 <script>
+// 18 Dec 2026: fictional HNs use the Gregorian year suffix.
 /* After Rounds • Cut 05 • 17 Dec 2026 • SMARTER 0.6.7 • fictional LINE chat, stickers and recorded-layout SMART reconstruction. */
 const canvas=document.querySelector('canvas'),c=canvas.getContext('2d',{alpha:false}),D=70;
 let W,H,X,Y,P,pix,images={},t,quiet=false;
@@ -277,7 +278,7 @@ function actual(id,x,y,w,from,to,fn){
 function practice(i,manual=false){
  const selected=i===2,when=[55,55.64,56.27][i],dx=['Gestational diabetes mellitus','Preterm labour','Severe pre-eclampsia'][i];
  const day=['14','16','17'][i]+'/12/2569';
- const rows=[['รายวิชา: *','ตย000::รายวิชาตัวอย่าง A'],['วันที่เริ่มปฏิบัติ:','07/12/2569'],['วันที่สิ้นสุดปฏิบัติ:','27/12/2569'],['วันที่เริ่มดูแล :',day],['วันที่สิ้นสุดการดูแล:',day],['สถานปฏิบัติงาน: *','โรงพยาบาลตัวอย่าง'],['ประเภทผู้ป่วย: *','ผู้ป่วยใน'],['HN No.: *','0000'+['03','07','16'][i]+'-69'],['Clinical setting:','Obstetrics'],['กลุ่มโรค: *','Pregnancy, childbirth and the puerperium'],['Category:','Other'],['Complexity of case:',selected?'High':'Average'],['การวินิจฉัย: *',dx],['ICD-10: *',['O24.4','O60.0','O14.1'][i]],['รายละเอียด/ข้อมูล: *',dx],['อาจารย์ที่ปรึกษา:','อ. ตัวอย่าง ก']];
+ const rows=[['รายวิชา: *','ตย000::รายวิชาตัวอย่าง A'],['วันที่เริ่มปฏิบัติ:','07/12/2569'],['วันที่สิ้นสุดปฏิบัติ:','27/12/2569'],['วันที่เริ่มดูแล :',day],['วันที่สิ้นสุดการดูแล:',day],['สถานปฏิบัติงาน: *','โรงพยาบาลตัวอย่าง'],['ประเภทผู้ป่วย: *','ผู้ป่วยใน'],['HN No.: *','0000'+['03','07','16'][i]+'-26'],['Clinical setting:','Obstetrics'],['กลุ่มโรค: *','Pregnancy, childbirth and the puerperium'],['Category:','Other'],['Complexity of case:',selected?'High':'Average'],['การวินิจฉัย: *',dx],['ICD-10: *',['O24.4','O60.0','O14.1'][i]],['รายละเอียด/ข้อมูล: *',dx],['อาจารย์ที่ปรึกษา:','อ. ตัวอย่าง ก']];
  box(0,0,390,844,0,'#747474');
  box(8,98,514,735,7,white);
  const scroll=manual?368*e(t,29.04,29.38)+406*e(t,31.05,31.38)+182*e(t,32.92,33.25):selected?774*e(t,56.74,57.17)+182*e(t,57.72,58.08)+32*e(t,59.26,59.68):546;
@@ -345,7 +346,7 @@ function sticker(i){
  let j=i%3,bed=['03','07','16'][j],nm=['A','B','C'][j],d=['14','16','17'][j];
  shade(12,7,'#28232840',()=>box(-163,-63,326,126,4,'#fefefd'));
  box(-163,-63,326,126,4,grad(-163,-63,163,63,'#f7f7f4','#fffffe','#fafaf7'),'#00000012',.6);
- text('HN 0000'+bed+'-69',-150,-42,17,'#161719',715,'left',.01);
+ text('HN 0000'+bed+'-26',-150,-42,17,'#161719',715,'left',.01);
  text('AN 0000'+bed,138,-42,16,'#161719',660,'right',.02);
  text('Case '+nm+'   (ข้อมูลสมมติ)',-150,-20,15,'#242427',550,'left',0);
  text('หญิง   '+[31,27,29][j]+' ปี',-150,2,14,'#1e2127',440,'left',0);
