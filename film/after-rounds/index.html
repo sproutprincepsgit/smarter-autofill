@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- After Rounds / Cut 05 / 19 Dec 2026 • SMARTER 0.6.11 launch film • original local production. Keep the stage sized when the landscape header is hidden. -->
-<html lang="en"><head><!-- 18 Dec 2026 • Between Rounds II starts on play. --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="en"><head><!-- 19 Dec 2026 • Off Duty IV starts on play. --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="../../app/compact.svg"><title>After Rounds · A SMARTER film</title><meta name="theme-color" content="#050a14">
 <style>
 :root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;background:#050a14;color:#f6f9ff}*{box-sizing:border-box}body{margin:0}main{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100vh;height:100dvh;max-width:2100px;margin:auto;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
@@ -18,21 +18,22 @@ footer{height:74px;gap:14px}footer span{color:#d0dbf0;font-size:14px;font-varian
 <button type="button" id="volume" aria-label="Mute"></button>
 <button id="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button></footer></main>
 <details><summary>Read the film and demo notes</summary>
-<p><b>Morning rounds, 06:42.</b> Mai posts the ward list. Fon replies, “Can you add the diagnosis?” A teammate offers to update it. By evening rounds the list has been sent again. Then another message arrives. “New admission. Who’s taking it?” Did we miss anyone?</p>
-<p><b>One list for the team.</b> Ton and Mai take the new case. The note says Mai will follow up. Ton flags the case, then finds it again under Watch.</p>
+<p><b>Evening rounds.</b> A new admission arrives just after the ward list in LINE. Which update is the latest? Another group uses Google Sheets. The bed is in column B and the owner is in H. By the time you find your name, the bed number has scrolled away.</p>
+<p><b>One list for the team.</b> You and Mai share Bed 16. You add a note for Mai to follow up, flag the case and find it again under Watch.</p>
 <p><b>Three cases. Three stickers.</b> The student retypes the rotation dates in SMART. A hospital typed without choosing a list item disappears. Which category fits? Which ICD-10 code? One student estimates 2–3 minutes per manual entry. The 32 remaining cases are an example.</p>
 <p><b>In SMARTER.</b> Choose the diagnosis and check the ICD-10 code, group, category and complexity. Change any suggestions that don’t fit. With SMART autofill installed, tap Log all. Sign in to your own SMART account, review the three entries and confirm. The example shows three completed practice saves.</p>
 <p><b>19:04.</b> Mai asks, “Dinner?” “On my way.”</p>
 <p>Better rounds. Easier logbooks. <a href="../../try/index.html">Try SMARTER with sample cases</a>.</p>
-<p>SMARTER 0.6.11. The ward and autofill screens use the app with fictional cases. The chat, labels and condensed SMART form are illustrations. The SMART sign-in and menu use parts of iPhone captures. The entry form is reconstructed from a mobile reference with fictional people, dates and courses. Playback is condensed. No live records were created.</p>
-<p>Music · Between Rounds II</p>
+<p>SMARTER 0.6.11. The ward and autofill screens use the app with fictional cases. The chat, spreadsheet, labels and condensed SMART form are illustrations. The SMART sign-in and menu use parts of iPhone captures. The entry form is reconstructed from a mobile reference with fictional people, dates and courses. Playback is condensed. No live records were created.</p>
+<p>Music · Off Duty IV</p>
 </details>
-<audio id="score" preload="none" src="between-rounds-ii.m4a"></audio>
+<audio id="score" preload="none" src="off-duty-iv.m4a"></audio>
+<script src="../ward-grid.js"></script>
 <script>
 const targets={"admit":{".bed":[[0,304,390,89],[0,393,390,89],[0,482,390,90]]},"detail":{".ps-plan":[[27,645,336,60]],"#psWatch":[[142,771,107,46]]},"watch":{"[data-v=\"watch\"]":[[202,55,67,45]]},"flag":{".bed":[[0,240,390,90]]},"dx":{"#sugg button":[[30,205,330,43],[30,248,330,43],[30,292,330,43],[30,335,330,43],[30,378,330,64]],"diagnosis":[[30,292,330,43]]},"picked":{"#icd":[[29,240,332,48]],"#smartSum > *":[[29,356,107,101],[142,356,107,101],[254,356,107,101]]},"ready":{"#logAll":[[181,170,193,36]]},"list":{"#runauto":[[14,539,173,43]],"#runstep":[[195,545,112,32]]},"check":{"#runauto":[[14,481,173,43]],"#runstep":[[195,487,112,32]],".case":[[14,566,362,85],[14,659,362,85],[14,752,362,72]],".item":[],".card":[]}};
 // 19 Dec 2026 • Measure controls from the same fictional capture as the frame.
 // 18 Dec 2026: fictional HNs use the Gregorian year suffix.
-/* After Rounds • Cut 05 • 17 Dec 2026 • SMARTER 0.6.11 • fictional LINE chat, stickers and recorded-layout SMART reconstruction. */
+/* After Rounds • LINE and Sheets • 19 Dec 2026 • SMARTER 0.6.11 • fictional LINE chat, stickers and recorded-layout SMART reconstruction. */
 const canvas=document.querySelector('canvas'),c=canvas.getContext('2d',{alpha:false}),D=70;
 let W,H,X,Y,P,pix,images={},t,quiet=false;
 const ink='#0b152a',blue='#194ed9',navy='#071128',white='#fff',ice='#eaf1ff',silver='#b7c9ea',coral='#ff805f',mint='#94f4c9';
@@ -189,20 +190,30 @@ function poster(){
   phone(1106,91,518,'17:36',()=>screen('admit',0,45,390,844,0,0,390,844),-.056)
  }
 }
+// 19 Dec 2026 · LINE and Sheets opening for After Rounds. Keep the original 10s downbeat.
 function chat(){
- bg('deep');let q=e(t,2.03,3.03),s=e(t,4.87,5.85),l=e(t,7.23,7.85);
- let w=P?554+21*q-13*s:367+167*q-51*s,xx=P?X:1112;
- let top=P?303-q*5+s*4:55-q*346+s*94;
- opacity(1-l,()=>phone(xx,top+60*l,w,t<1.7?'06:42':t<3?'06:43':t<4?'06:44':t<6.3?'17:34':'17:35',()=>thread(t)));
- const x=P?X:392, y=P?159:427;
- if(t<7.52)opacity(1-l,()=>{
- if(t<2.15){small('06:42    /    MORNING ROUNDS',x,P?71:300,'#a7c9ff',P?25:22);words(['The latest list.'],x,y,P?84:87,-.4,[white])}
- else if(t<4.08)words(['One more','correction.'],x,P?147:441,P?75:92,2.13,[white,'#9bc4ff']);
- else if(t<6.21){small('17:34    /    EVENING ROUNDS',x,P?58:303,'#a7c9ff',23);words(['Send it again.'],x,P?146:433,P?80:85,4.08,[white])}
- else words(['Another admit.'],x,P?144:432,P?74:79,6.23,[white]);
- if(!P)text('Fictional group chat',x,797,22,'#a9b8d3',480);
- });
- if(t>7.28)words(P?['Did we miss','anyone?']:['Did we miss anyone?'],X,Y,P?108:123,7.36,[white,'#92bdff'])
+ bg('deep');
+ const x=P?X:395,cy=P?154:421, sw=P?546:495, cx=P?X:1110;
+ const exit=e(t,7.16,7.63);
+ if(t<3.75 || (typeof wardGrid!=='function' && t<7.33)){
+  const v=e(t,1.10,2.08);
+  phone(cx,P?305:48-v*265,P?550:371+125*v,t<1.5?'17:34':'17:35',()=>thread(5.78+Math.min(1,t*.4)));
+  small('EVENING ROUNDS    /    LINE',x,P?59:280,'#aacbff',P?22:20);
+  words(['Which update','is the latest?'],x,cy+(P?24:17),P?75:88,-.4,[white,'#9dc5ff']);
+  if(!P)text('Fictional group chat',x,788,22,'#a9b8d3',480);
+ }else if(t<7.63 && typeof wardGrid==='function'){
+  const pan=e(t,5.03,5.90);
+  opacity(1-exit,()=>{
+   phone(cx,P?305:-38,sw,'17:35',()=>{
+    at(0,44,1,0,()=>wardGrid(c,pan,true))
+   });
+   small('EVENING ROUNDS    /    GOOGLE SHEETS',x,P?59:280,'#aacbff',P?22:20);
+   words(['Bed in B.'],x,cy-(P?14:28),P?75:91,3.66,[white]);
+   words(['Owner in H.'],x,cy+(P?65:68),P?75:91,5.35,['#9dc5ff']);
+   if(!P)text('Illustrative shared sheet',x,788,22,'#a9b8d3',480)
+  })
+ }
+ if(t>7.33)words(['Wait.','Which bed?'],X,Y,P?107:120,7.38,[white,'#92bdff'])
 }
 function closeUp(id,x,y,w,top,bottom,opt={}){
  const h=844,cy=(top+bottom)/2;
@@ -356,7 +367,7 @@ function intro(){
  let xx=P?X:413,yy=P?168:430;
  if(t<12.46)opacity(a,()=>{small('INTRODUCING',xx,yy-(P?64:90),blue,24);titleBrand(xx,yy+40,P?106:115)});
  else if(t<15)words(['One list.','For everyone.'],xx,yy,P?84:93,12.42,[ink,blue]);
- else words(['New admission.','We’re on it.'],xx,yy,P?76:79,14.98,[ink,blue],'center',P?825:725)
+ else words(['Bed 16.','You + Mai.'],xx,yy,P?76:79,14.98,[ink,blue],'center',P?825:725)
 }
 function sticker(i){
  let j=i%3,bed=['03','07','16'][j],nm=['A','B','C'][j],d=['14','16','17'][j];
@@ -552,7 +563,7 @@ function progress(){
 }
 let follow=()=>base+(performance.now()-baseMs)/1000, beginMusic=()=>{},stopMusic=()=>{},jumpMusic=()=>{},baseMs=0;
 let nativePlaying=()=>false;
-// 18 Dec 2026 • Between Rounds II. The audio clock keeps the film in sync when buffering.
+// 19 Dec 2026 • Off Duty IV. The audio clock keeps the film in sync when buffering.
 // 19 Dec • Let the system decoder play the two approved 30 fps masters.
 const audio=$('score'),vol=$('volume'),freeClock=follow;
 let music=audio;

@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="app/compact.svg">
 <link rel="apple-touch-icon" href="app/apple-touch-icon.png?v=ward">
+<!-- 19 Dec 2026 • Compare a fictional LINE chat, Google Sheets and the SMARTER ward. -->
 <!-- 19 Dec 2026 • Compact sticker favicon. -->
 <!-- Copyright (c) 2026 sproutprincepsgit. All rights reserved. Proprietary software: see LICENSE.
      SMARTER front page & SMART autofill install page. Published by the release workflow to GitHub Pages.
@@ -272,6 +273,20 @@ footer{margin-top:0}
   .confirmation{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){.screens .board{transition:none}}
+/* 19 Dec 2026 · user-controlled sideways lookup */
+.toggle button{padding:0 clamp(12px,3.5vw,17px)}
+.comparison{gap:8px}
+.hintRow{height:40px;display:grid;place-items:center;color:#405979;font-size:14px}
+.panSheet{background:transparent;color:#1749bf;cursor:pointer;border:0;font:650 15px system-ui;min-height:40px;padding:0 16px}
+.panSheet:hover{text-decoration:underline}
+.gridDemo{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;touch-action:pan-y;cursor:pointer}
+.sheets .gridDemo{opacity:1;pointer-events:auto}
+.screens .board{pointer-events:none}
+@media(min-width:901px) and (min-height:650px){
+ .day{--handset:clamp(216px,calc(46svh - 104px),322px)}
+ .comparison{--half:clamp(295px,calc(48.7svh - 58px),403px)}
+}
+@media(max-width:370px){.toggle button{font-size:13px;padding:0 12px}}
 </style>
 </head>
 <body class="a">
@@ -287,12 +302,12 @@ footer{margin-top:0}
   <a class="btn pri sm" id="openApp" data-app href="app/">Open SMARTER</a>
 </div></header>
 <main>
-<section class="hero" aria-label="From group chat to one ward list">
+<section class="hero" aria-label="From group chat or spreadsheet to one ward list">
  <div class="wrap day">
   <div class="intro">
    <p class="kick dawn"><svg width="27" height="23" viewBox="0 0 28 24" fill="none" stroke="#db5829" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 17h24M7 21h14M7 17a7 7 0 1 1 14 0M14 3v3M4 7l2 2M24 7l-2 2"/></svg>07:12 &nbsp; Morning rounds</p>
-   <h1>Which ward list<br><em>is the latest?</em></h1>
-   <p class="lead">A new admission. Two updates in LINE. SMARTER gives your group one ward list and uses those same cases to fill your SMART logbook.</p>
+   <h1>Who’s taking<br><em>the new admit?</em></h1>
+   <p class="lead">In LINE, you scroll up. In Google Sheets, you scroll sideways. SMARTER shows who’s covering each bed and uses the same cases to fill your SMART logbook.</p>
    <div class="acts">
     <a class="btn pri" href="try/">Try a sample ward</a>
     <a class="film" href="film/after-rounds/"><span class="pl" aria-hidden="true"></span>Watch After Rounds</a>
@@ -302,9 +317,11 @@ footer{margin-top:0}
   </div>
   <div class="comparison">
    <div class="toggle" role="group" aria-label="Compare the same ward" hidden>
-    <button type="button" aria-pressed="true">LINE chat</button>
+    <button type="button" aria-pressed="false">LINE</button>
+    <button type="button" aria-pressed="true">Sheets</button>
     <button type="button" aria-pressed="false">SMARTER</button>
    </div>
+   <div class="hintRow"><span class="why" aria-live="polite" hidden></span><button type="button" class="panSheet" hidden>Find Owner (H) →</button></div>
    <div class="shot">
     <div class="phone" role="img" aria-label="Fictional LINE ward chat. Which update is current?">
       <span class="k act"></span><span class="k vu"></span><span class="k vd"></span><span class="k pw"></span>
@@ -316,6 +333,7 @@ footer{margin-top:0}
         </span></div>
         <div class="screens">
           <img src="img/ward-chat.svg" alt="" width="390" height="780">
+          <canvas class="gridDemo" width="780" height="1560" aria-hidden="true"></canvas>
           <img class="board" src="img/board.jpg" alt="" width="390" height="780">
         </div>
       </div></div>
@@ -433,6 +451,7 @@ footer{margin-top:0}
   </div>
   <p class="fine">© 2026 sproutprincepsgit. The autofill runs only in your own browser, on smart.med.swu.ac.th and your SMARTER page.</p>
 </div></footer>
+<script src="film/ward-grid.js"></script>
 <script src="app-link.js"></script>
 <script>
 (function(){
@@ -448,22 +467,64 @@ footer{margin-top:0}
   document.addEventListener('keydown',function(e){
     if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){closeMenu();menu.focus()}
   });
-  // The ward list and the fictional chat share a phone. A deliberate selection
+  // All three views share a phone. A deliberate selection
   // stays in place until another selection or a jump to the walkthrough.
   var hero=document.querySelector('.hero'), phone=hero.querySelector('.phone');
   var toggle=hero.querySelector('.toggle'), choices=toggle.querySelectorAll('button');
   var motion=matchMedia('(prefers-reduced-motion:reduce)');
   var wide=matchMedia('(min-width:901px) and (min-height:650px)');
   var manual=false;
-  function showWard(on){
-    hero.classList.toggle('ward',on);
-    choices.forEach(function(b,i){b.setAttribute('aria-pressed',String(i===Number(on)))});
-    phone.setAttribute('aria-label',on ? 'Shared ward board with four fictional patients, tasks and three cases ready for SMART.' : 'Fictional LINE conversation in Thai. Two updates follow a ward list and a student asks which version is current.');
+  const sheet=phone.querySelector('.gridDemo'),paint=sheet.getContext('2d',{alpha:false});
+  const panButton=hero.querySelector('.panSheet'),explain=hero.querySelector('.why');
+  let pos=0,goal=0,panFrame=0;
+  function paintAt(q){
+    pos=q;
+    paint.setTransform(2,0,0,2,0,0);
+    wardGrid(paint,pos,false)
   }
-  choices.forEach(function(b,i){
-    b.onclick=function(){manual=true;showWard(i===1)};
+  function slide(to){
+    cancelAnimationFrame(panFrame);
+    const from=pos,begin=performance.now();goal=to;
+    panButton.textContent=goal?'← Back to Bed (B)':'Find Owner (H) →';
+    phone.setAttribute('aria-label',goal?'Fictional sheet. Column H shows You on row 6. The bed number is offscreen.':'Fictional sheet. Column B shows Bed 12 on row 6. The owner is offscreen.');
+    if(motion.matches||from===goal)return paintAt(goal);
+    function draw(now){
+      let f=Math.max(0,Math.min(1,(now-begin)/280));
+      paintAt(from+(goal-from)*f*f*(3-2*f));
+      if(f<1)panFrame=requestAnimationFrame(draw)
+    }
+    panFrame=requestAnimationFrame(draw)
+  }
+  function focusRow(){
+    const rect=sheet.getBoundingClientRect();
+    // Row 6 spans y=349..394 in our 780-unit reconstruction.
+    if(rect.top+rect.height*.51>innerHeight-50)
+      hero.querySelector('.comparison').scrollIntoView({behavior:'instant',block:'center'})
+  }
+  panButton.onclick=()=>{manual=true;focusRow();slide(1-goal)};
+  let finger;
+  sheet.addEventListener('pointerdown',ev=>{finger=ev.clientX});
+  sheet.addEventListener('pointerup',ev=>{
+    if(finger==null)return;
+    manual=true;
+    slide(Math.abs(finger-ev.clientX)<10?1-goal:Number(finger>ev.clientX));finger=null
   });
+  sheet.addEventListener('pointercancel',()=>{finger=null});
+  function showMode(n){
+    cancelAnimationFrame(panFrame);
+    hero.classList.toggle('ward',n===2);
+    hero.classList.toggle('sheets',n===1);
+    choices.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
+    panButton.hidden=n!==1;explain.hidden=n===1;
+    explain.textContent=n===2?'Bed 12 is under My beds.':'Which update is current?';
+    if(n===1){pos=0;slide(0)}
+    else phone.setAttribute('aria-label',n===2?'SMARTER shows Bed 12 under My beds, with Add diagnosis still open.':'Fictional LINE group. A new admission, two replies and a question about the latest list.')
+  }
+  choices.forEach((b,i)=>{b.onclick=()=>{manual=true;showMode(i);if(i===1)focusRow()}});
   toggle.hidden=false;
+  if(typeof wardGrid!=='function'||!paint)choices[1].hidden=true;
+  function initialMode(){return choices[1].hidden||location.hash==='#line'?0:1}
+  showMode(initialMode());
   var rounds=document.getElementById('how'), shot=document.querySelector('.shot');
   var pending=false;
   function syncStory(){
@@ -472,13 +533,13 @@ footer{margin-top:0}
     var next=wide.matches ? rounds.getBoundingClientRect().top<innerHeight*.57 :
       shot.getBoundingClientRect().top<innerHeight*(location.hash==="#how" ? .55 : .15);
     if(motion.matches||window.scrollY<=0)next=location.hash==="#how";
-    if(next!==hero.classList.contains('ward'))showWard(next);
+    if(next!==hero.classList.contains('ward'))showMode(next?2:initialMode());
   }
   function schedule(){
     if(!pending){pending=true;requestAnimationFrame(syncStory)}
   }
   document.querySelectorAll('a[href="#how"]').forEach(function(a){
-    a.addEventListener('click',function(){manual=false;showWard(true)});
+    a.addEventListener('click',function(){manual=false;showMode(2)});
   });
   window.addEventListener('scroll',schedule,{passive:true});
   window.addEventListener('resize',schedule);
