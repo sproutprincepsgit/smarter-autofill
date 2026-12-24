@@ -361,7 +361,7 @@ footer{margin-top:0}
   <div class="review-copy">
    <p class="kick">02 &nbsp; After rounds</p>
    <h2>Skip the retyping.<br><em>Keep the final check.</em></h2>
-   <p class="lead">Tap <b>Log all</b> in SMARTER. The autofill brings your cases and rotation details into SMART. Check the entries, then save together or one at a time.</p>
+   <p class="lead">Tap <b>Log to SMART</b> in SMARTER. The autofill brings your cases and rotation details into SMART. Check the entries, then save together or one at a time.</p>
    <a class="more" href="#install">Set up autofill →</a>
   </div>
   <div class="example">
@@ -641,6 +641,8 @@ footer{margin-top:0}
   }
   [].forEach.call(document.querySelectorAll('[data-dev]'),function(b){b.onclick=function(){show(b.dataset.dev)}});
   var app=inApp();
+  /* 22 Dec 2026: LINE opens links with this in Safari or Chrome, where Google sign-in works */
+  if(app==='LINE')[].forEach.call(document.querySelectorAll('[data-app]'),function(l){l.href='app/?openExternalBrowser=1';l.target='_blank';l.rel='noopener'});
   if(app){var n=document.getElementById('inapp');n.hidden=false;
     n.innerHTML='<b>You’re in '+app+'’s browser.</b> It can’t install the autofill. Tap '+(detect()==='ios'?'the share or ⋯ button → <b>Open in Safari</b>':'⋮ → <b>Open in browser</b>')+', then follow the steps there.'}
   show(detect());
